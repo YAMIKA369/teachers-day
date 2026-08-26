@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Shield — The One Who Stayed</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+
+    background: #050505;
+
+    color: #e8e2d8;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =====================================================
+   ATMOSPHERE
+===================================================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            circle at 15% 25%,
+            rgba(255,255,255,.04),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 85% 70%,
+            rgba(160,140,100,.045),
+            transparent 28%
+        );
+
+}
+
+
+/* =====================================================
+   FLOATING DUST
+===================================================== */
+
+.dust {
+
+    position: fixed;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: #d8d0c3;
+
+    opacity: .22;
+
+    animation:
+        drift 9s infinite ease-in-out;
+
+    pointer-events: none;
+
+}
+
+.d1 {
+    left: 9%;
+    top: 20%;
+}
+
+.d2 {
+    left: 21%;
+    top: 76%;
+    animation-delay: 2s;
+}
+
+.d3 {
+    left: 43%;
+    top: 12%;
+    animation-delay: 4s;
+}
+
+.d4 {
+    left: 68%;
+    top: 31%;
+    animation-delay: 1s;
+}
+
+.d5 {
+    left: 89%;
+    top: 70%;
+    animation-delay: 3s;
+}
+
+.d6 {
+    left: 57%;
+    top: 88%;
+    animation-delay: 5s;
+}
+
+
+@keyframes drift {
+
+    0%,
+    100% {
+
+        transform: translateY(0);
+
+        opacity: .12;
+
+    }
+
+    50% {
+
+        transform: translateY(-15px);
+
+        opacity: .38;
+
+    }
+
+}
+
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    padding:
+        75px
+        8%
+        100px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.eyebrow {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .42em;
+
+    text-transform: uppercase;
+
+    color: #a89675;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease forwards;
+
+}
+
+
+.number {
+
+    margin-top: 16px;
+
+    font-size: 11px;
+
+    letter-spacing: .3em;
+
+    color: #68625a;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease .2s forwards;
+
+}
+
+
+.title {
+
+    margin-top: 28px;
+
+    text-align: center;
+
+    font-size:
+        clamp(40px, 7vw, 78px);
+
+    font-weight: normal;
+
+    line-height: .95;
+
+    letter-spacing: -.025em;
+
+    color: #eee9e0;
+
+    opacity: 0;
+
+    animation:
+        titleReveal 1.5s ease .35s forwards;
+
+}
+
+
+.subtitle {
+
+    margin-top: 20px;
+
+    text-align: center;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .3em;
+
+    text-transform: uppercase;
+
+    color: #8d806a;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease .8s forwards;
+
+}
+
+
+/* =====================================================
+   SHIELD SYMBOL
+===================================================== */
+
+.shield {
+
+    margin-top: 45px;
+
+    width: 46px;
+
+    height: 55px;
+
+    position: relative;
+
+    border: 1px solid #8e8069;
+
+    border-radius:
+        50% 50% 48% 48%;
+
+    transform:
+        rotate(45deg);
+
+    opacity: 0;
+
+    animation:
+        shieldAppear 1.4s ease 1s forwards;
+
+}
+
+
+.shield::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 9px;
+
+    border: 1px solid
+        rgba(168,150,117,.45);
+
+}
+
+
+@keyframes shieldAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            rotate(45deg)
+            scale(.6);
+
+    }
+
+    to {
+
+        opacity: .8;
+
+        transform:
+            rotate(45deg)
+            scale(1);
+
+    }
+
+}
+
+
+/* =====================================================
+   STORY WRAPPER
+===================================================== */
+
+.story-wrap {
+
+    width: min(780px, 100%);
+
+    margin-top: 55px;
+
+    opacity: 0;
+
+    animation:
+        storyReveal 1.4s ease 1.2s forwards;
+
+}
+
+
+/* =====================================================
+   STORY
+===================================================== */
+
+.story {
+
+    position: relative;
+
+    padding:
+        5px 0 5px 42px;
+
+    border-left:
+        1px solid
+        rgba(168,150,117,.4);
+
+}
+
+
+/* little glowing point */
+
+.story::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -4px;
+
+    top: 13px;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #b5a37e;
+
+    box-shadow:
+        0 0 10px
+        rgba(181,163,126,.65);
+
+}
+
+
+/* =====================================================
+   STORY TEXT
+===================================================== */
+
+.story p {
+
+    font-size:
+        clamp(15px, 2vw, 17px);
+
+    line-height: 2.05;
+
+    color: #bdb6ab;
+
+    margin-bottom: 28px;
+
+}
+
+
+.story p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.highlight {
+
+    color: #e8dfd1;
+
+}
+
+
+.emphasis {
+
+    color: #c4ad82;
+
+    font-style: italic;
+
+}
+
+
+/* =====================================================
+   MEMORY QUOTE
+===================================================== */
+
+.memory {
+
+    margin-top: 55px;
+
+    padding:
+        30px 35px;
+
+    border:
+        1px solid
+        rgba(168,150,117,.22);
+
+    background:
+        rgba(255,255,255,.018);
+
+    text-align: center;
+
+}
+
+
+.memory-label {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 8px;
+
+    letter-spacing: .35em;
+
+    color: #776c5c;
+
+    margin-bottom: 17px;
+
+}
+
+
+.memory p {
+
+    margin: 0;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    font-style: italic;
+
+    color: #ddd4c7;
+
+}
+
+
+/* =====================================================
+   FINAL LINE
+===================================================== */
+
+.final-line {
+
+    margin-top: 52px;
+
+    text-align: center;
+
+    font-size:
+        clamp(18px, 3vw, 25px);
+
+    line-height: 1.7;
+
+    font-style: italic;
+
+    color: #ded6ca;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.4s ease 2.2s forwards;
+
+}
+
+
+.final-line span {
+
+    color: #bba47a;
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.nav {
+
+    width: min(780px, 100%);
+
+    margin-top: 65px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease 2.5s forwards;
+
+}
+
+
+.nav a {
+
+    text-decoration: none;
+
+    color: #777066;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .22em;
+
+    text-transform: uppercase;
+
+    padding: 12px 8px;
+
+    transition:
+        color .3s ease,
+        letter-spacing .3s ease;
+
+}
+
+
+.nav a:hover {
+
+    color: #ded6ca;
+
+    letter-spacing: .28em;
+
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(18px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes titleReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes storyReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .page {
+
+        padding:
+            60px
+            6%
+            80px;
+
+    }
+
+    .story {
+
+        padding-left: 25px;
+
+    }
+
+    .memory {
+
+        padding:
+            25px 20px;
+
+    }
+
+    .memory p {
+
+        font-size: 16px;
+
+    }
+
+    .nav a {
+
+        font-size: 8px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     DUST
+===================================================== -->
+
+<div class="dust d1"></div>
+<div class="dust d2"></div>
+<div class="dust d3"></div>
+<div class="dust d4"></div>
+<div class="dust d5"></div>
+<div class="dust d6"></div>
+
+
+<main class="page">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================= -->
+
+    <div class="eyebrow">
+        The Constellation · II
+    </div>
+
+
+    <div class="number">
+        02 / 08
+    </div>
+
+
+    <h1 class="title">
+        The Shield
+    </h1>
+
+
+    <div class="subtitle">
+        The One Who Stayed
+    </div>
+
+
+    <!-- =================================================
+         SHIELD
+    ================================================= -->
+
+    <div class="shield"></div>
+
+
+    <!-- =================================================
+         STORY
+    ================================================= -->
+
+    <div class="story-wrap">
+
+        <article class="story">
+
+
+            <p>
+
+                There are moments when you discover
+                who believes you—not when everything
+                is easy, but when believing you would
+                be easier to avoid.
+
+            </p>
+
+
+            <p>
+
+                I remember one of those moments.
+
+            </p>
+
+
+            <p>
+
+                After my sports day anchoring,
+                I was preparing for the annual function.
+
+                I had been proud of what I had done.
+
+                Then I was told that my anchoring
+                had been <span class="emphasis">“worse.”</span>
+
+            </p>
+
+
+            <p>
+
+                That one word stayed with me.
+
+                And when I tried to explain what had
+                actually happened, the situation became
+                something I never expected.
+
+            </p>
+
+
+            <p>
+
+                There was a meeting.
+
+                People spoke.
+
+                Questions were asked.
+
+                And somewhere in the middle of it,
+                even the person standing beside me
+                wasn't certain anymore.
+
+            </p>
+
+
+            <p>
+
+                I remember feeling like I was standing
+                alone in a room full of people.
+
+            </p>
+
+
+            <p>
+
+                But you were there.
+
+            </p>
+
+
+            <p>
+
+                You didn't make the room disappear.
+
+                You didn't pretend that everything
+                was suddenly easy.
+
+                You simply asked everyone to listen.
+
+                <span class="highlight">
+                    To let me speak.
+                </span>
+
+            </p>
+
+
+            <p>
+
+                And when almost everyone seemed
+                convinced that being the only person
+                saying something meant I must be wrong—
+
+                you didn't decide that I was lying.
+
+            </p>
+
+
+            <p>
+
+                You listened.
+
+                You stood there.
+
+                And you believed me.
+
+            </p>
+
+
+            <p>
+
+                Later, when everything was over,
+                we sat together and cried.
+
+            </p>
+
+
+            <p>
+
+                And even much later, you remembered
+                that moment.
+
+                You told me that I had been the only
+                one standing for myself.
+
+                That even when everyone else stepped
+                away, I hadn't.
+
+            </p>
+
+
+            <p>
+
+                But what I remember most isn't
+                that I stood for myself.
+
+            </p>
+
+
+            <p>
+
+                It's that when I looked around—
+
+                <span class="highlight">
+                    you were still standing there too.
+                </span>
+
+            </p>
+
+
+        </article>
+
+
+        <!-- =============================================
+             MEMORY
+        ============================================= -->
+
+        <div class="memory">
+
+            <div class="memory-label">
+                A THING I WILL REMEMBER
+            </div>
+
+            <p>
+
+                “I trusted you even then.”
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =================================================
+         CLOSING
+    ================================================= -->
+
+    <div class="final-line">
+
+        Some people protect you
+        by speaking for you.
+
+        <br>
+
+        <span>
+            You protected me by making sure
+            I was heard.
+        </span>
+
+    </div>
+
+
+    <!-- =================================================
+         NAVIGATION
+    ================================================= -->
+
+    <nav class="nav">
+
+        <a href="index.html">
+            ← Constellation
+        </a>
+
+
+        <a href="#"
+           onclick="completeStar('star2'); return false;">
+
+            Next Star →
+
+        </a>
+
+    </nav>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     STAR COMPLETION SYSTEM
+===================================================== -->
+
+<script>
+
+
+function completeStar(currentStar) {
+
+
+    /* ----------------------------------------------
+       GET COMPLETED STARS
+    ---------------------------------------------- */
+
+    let completedStars =
+        JSON.parse(
+            localStorage.getItem("completedStars")
+        ) || [];
+
+
+    /* ----------------------------------------------
+       RECORD THIS STAR
+    ---------------------------------------------- */
+
+    if (
+        !completedStars.includes(currentStar)
+    ) {
+
+        completedStars.push(currentStar);
+
+    }
+
+
+    /* ----------------------------------------------
+       SAVE
+    ---------------------------------------------- */
+
+    localStorage.setItem(
+        "completedStars",
+        JSON.stringify(completedStars)
+    );
+
+
+    /* ----------------------------------------------
+       ALL 8 COMPLETE?
+    ---------------------------------------------- */
+
+    if (completedStars.length >= 8) {
+
+        window.location.href =
+            "page9.html";
+
+        return;
+
+    }
+
+
+    /* ----------------------------------------------
+       STAR ORDER
+    ---------------------------------------------- */
+
+    const stars = [
+
+        "star1",
+        "star2",
+        "star3",
+        "star4",
+        "star5",
+        "star6",
+        "star7",
+        "star8"
+
+    ];
+
+
+    /* ----------------------------------------------
+       CURRENT POSITION
+    ---------------------------------------------- */
+
+    let currentIndex =
+        stars.indexOf(currentStar);
+
+
+    /* ----------------------------------------------
+       FIND NEXT UNFINISHED STAR
+    ---------------------------------------------- */
+
+    for (
+        let i = 1;
+        i <= stars.length;
+        i++
+    ) {
+
+
+        let nextIndex =
+            (currentIndex + i) %
+            stars.length;
+
+
+        let nextStar =
+            stars[nextIndex];
+
+
+        if (
+            !completedStars.includes(nextStar)
+        ) {
+
+
+            window.location.href =
+                nextStar + ".html";
+
+
+            return;
+
+        }
+
+    }
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Letter For Ma'am</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,.32), transparent 28%),
+        radial-gradient(circle at 80% 80%, rgba(120,70,40,.10), transparent 30%),
+        #ead5c0;
+
+    color: #4c3028;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   PAPER GRAIN
+========================================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: .20;
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(80,45,30,.025) 0px,
+            rgba(80,45,30,.025) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+
+    z-index: 100;
+}
+
+
+/* =========================================================
+   BACKGROUND DOODLES
+========================================================= */
+
+.doodles {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 1;
+}
+
+.doodle {
+    position: absolute;
+
+    width: 22px;
+    height: 22px;
+
+    opacity: .27;
+
+    color: #9c675b;
+
+    transform: rotate(var(--r));
+}
+
+
+/* little hand-drawn stars */
+
+.doodle.star::before,
+.doodle.star::after {
+    content: "";
+
+    position: absolute;
+
+    left: 10px;
+    top: 1px;
+
+    width: 1px;
+    height: 20px;
+
+    background: currentColor;
+
+    transform: rotate(45deg);
+}
+
+.doodle.star::after {
+    transform: rotate(-45deg);
+}
+
+
+/* little hearts */
+
+.doodle.heart::before {
+    content: "♡";
+
+    font-size: 22px;
+
+    font-family: Georgia, serif;
+}
+
+
+/* little clouds */
+
+.doodle.cloud::before {
+    content: "☁";
+
+    font-size: 22px;
+}
+
+
+/* placements */
+
+.d1  { left: 5%;  top: 9%;  --r: -12deg; }
+.d2  { left: 14%; top: 24%; --r: 8deg; }
+.d3  { left: 7%;  top: 48%; --r: -8deg; }
+.d4  { left: 17%; top: 76%; --r: 12deg; }
+
+.d5  { left: 29%; top: 8%;  --r: 5deg; }
+.d6  { left: 38%; top: 90%; --r: -10deg; }
+
+.d7  { left: 53%; top: 7%;  --r: 9deg; }
+.d8  { left: 67%; top: 14%; --r: -5deg; }
+
+.d9  { left: 83%; top: 8%;  --r: 12deg; }
+.d10 { left: 92%; top: 31%; --r: -8deg; }
+
+.d11 { left: 84%; top: 57%; --r: 7deg; }
+.d12 { left: 94%; top: 81%; --r: -12deg; }
+
+.d13 { left: 66%; top: 91%; --r: 5deg; }
+.d14 { left: 49%; top: 17%; --r: -7deg; }
+
+.d15 { left: 26%; top: 63%; --r: 11deg; }
+.d16 { left: 4%;  top: 88%; --r: -5deg; }
+
+
+/* =========================================================
+   OPENING SCENE
+========================================================= */
+
+.scene {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 10;
+
+    transition:
+        opacity 1s ease;
+}
+
+
+/* =========================================================
+   ENVELOPE
+========================================================= */
+
+.envelope-wrap {
+
+    position: relative;
+
+    width: 360px;
+    height: 245px;
+
+    perspective: 1200px;
+
+    filter:
+        drop-shadow(
+            0 22px 28px rgba(70,40,25,.22)
+        );
+
+    transition:
+        transform .5s ease;
+}
+
+.envelope-wrap:hover {
+    transform: translateY(-5px);
+}
+
+
+/* envelope */
+
+.envelope {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            #e6b7a7,
+            #d39a8e
+        );
+
+    border-radius: 3px;
+
+    overflow: visible;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(90,45,35,.12);
+
+}
+
+
+/* subtle paper texture */
+
+.envelope::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 5px,
+            rgba(100,50,40,.018) 6px
+        );
+
+}
+
+
+/* =========================================================
+   ENVELOPE TRIANGLES
+========================================================= */
+
+.bottom-fold {
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left:
+        180px solid transparent;
+
+    border-right:
+        180px solid transparent;
+
+    border-bottom:
+        135px solid #cf9187;
+
+    z-index: 4;
+}
+
+
+.left-fold {
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 0;
+
+    border-top:
+        122px solid transparent;
+
+    border-bottom:
+        122px solid transparent;
+
+    border-left:
+        180px solid #dfa79d;
+
+    z-index: 3;
+}
+
+
+.right-fold {
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 0;
+
+    border-top:
+        122px solid transparent;
+
+    border-bottom:
+        122px solid transparent;
+
+    border-right:
+        180px solid #dfa79d;
+
+    z-index: 3;
+}
+
+
+/* =========================================================
+   LETTER INSIDE ENVELOPE
+========================================================= */
+
+.letter-paper {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 20px;
+
+    width: 275px;
+
+    height: 185px;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+
+    background:
+        linear-gradient(
+            135deg,
+            #f3dfc5,
+            #f7e8d1
+        );
+
+    box-shadow:
+        0 8px 20px rgba(70,40,25,.18);
+
+    z-index: 2;
+
+    opacity: .95;
+
+    transition:
+        transform 1.7s cubic-bezier(.18,.8,.22,1),
+        opacity .5s ease;
+}
+
+
+/* =========================================================
+   TOP FLAP
+========================================================= */
+
+.top-flap {
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left:
+        180px solid transparent;
+
+    border-right:
+        180px solid transparent;
+
+    border-top:
+        140px solid #c98980;
+
+    transform-origin:
+        top center;
+
+    z-index: 8;
+
+    transition:
+        transform 1.1s cubic-bezier(.2,.8,.2,1);
+}
+
+
+/* =========================================================
+   WAX SEAL
+========================================================= */
+
+.seal {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 68px;
+    height: 68px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 32% 28%,
+            #d75d5b,
+            #9d3035 68%,
+            #792329
+        );
+
+    box-shadow:
+        0 6px 12px rgba(70,20,20,.3),
+        inset 3px 3px 7px rgba(255,255,255,.12);
+
+    z-index: 12;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    color: #f7d7ce;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 25px;
+
+    transition:
+        opacity .5s ease,
+        transform .5s ease;
+}
+
+
+/* =========================================================
+   OPEN TEXT
+========================================================= */
+
+.open-text {
+
+    margin-top: 42px;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    color: #775348;
+
+    animation:
+        breathe 2.5s ease-in-out infinite;
+
+    transition:
+        opacity .5s ease;
+}
+
+@keyframes breathe {
+
+    50% {
+        opacity: .4;
+    }
+
+}
+
+
+/* =========================================================
+   OPENING ANIMATION
+========================================================= */
+
+
+/* flap opens */
+
+.scene.open .top-flap {
+
+    transform:
+        rotateX(180deg);
+
+    z-index: 1;
+}
+
+
+/* seal disappears */
+
+.scene.open .seal {
+
+    opacity: 0;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.65);
+}
+
+
+/* letter rises */
+
+.scene.open .letter-paper {
+
+    transform:
+        translateX(-50%)
+        translateY(-225px);
+
+    z-index: 11;
+}
+
+
+/* envelope fades after letter rises */
+
+.scene.open .envelope-wrap {
+
+    animation:
+        envelopeFade 1s ease 2.1s forwards;
+}
+
+@keyframes envelopeFade {
+
+    to {
+        opacity: 0;
+    }
+
+}
+
+
+/* open text disappears */
+
+.scene.open .open-text {
+    opacity: 0;
+}
+
+
+/* =========================================================
+   FULL LETTER
+========================================================= */
+
+.full-letter {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    width:
+        min(850px, 90vw);
+
+    min-height:
+        min(1100px, 150vh);
+
+    padding:
+        80px
+        clamp(30px, 7vw, 85px);
+
+    transform:
+        translate(-50%, 100vh)
+        rotate(1.5deg)
+        scale(.82);
+
+    opacity: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #efd1ad,
+            #f5dfc2 45%,
+            #e7bd94
+        );
+
+    box-shadow:
+        0 25px 75px rgba(70,40,25,.28);
+
+    z-index: 20;
+
+    transition:
+        transform 1.5s cubic-bezier(.17,.85,.2,1),
+        opacity .9s ease;
+
+    overflow: hidden;
+}
+
+
+/* realistic worn edges */
+
+.full-letter::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(110,65,35,.22),
+            transparent 22%
+        ),
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(110,65,35,.17),
+            transparent 22%
+        ),
+
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(110,65,35,.20),
+            transparent 22%
+        ),
+
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(110,65,35,.20),
+            transparent 22%
+        );
+
+}
+
+
+/* unfolded state */
+
+.scene.unfold .full-letter {
+
+    transform:
+        translate(-50%, -50%)
+        rotate(0deg)
+        scale(1);
+
+    opacity: 1;
+}
+
+
+/* =========================================================
+   LETTER CONTENT
+========================================================= */
+
+.letter-inner {
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.eyebrow {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    text-align: center;
+
+    letter-spacing: 5px;
+
+    font-size: 10px;
+
+    color: #986254;
+
+    margin-bottom: 12px;
+}
+
+
+h1 {
+
+    text-align: center;
+
+    font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        cursive;
+
+    font-weight: normal;
+
+    font-size:
+        clamp(45px, 7vw, 72px);
+
+    color: #873f45;
+
+    margin-bottom: 45px;
+}
+
+
+.salutation {
+
+    font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        cursive;
+
+    font-size: 34px;
+
+    color: #70443c;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   THANK YOU ITEMS
+========================================================= */
+
+.thanks {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 30px;
+}
+
+
+.thank-item {
+
+    display: grid;
+
+    grid-template-columns: 38px 1fr;
+
+    gap: 14px;
+
+    font-size: 16px;
+
+    line-height: 1.85;
+
+    color: #54382f;
+}
+
+
+.number {
+
+    font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        cursive;
+
+    font-size: 25px;
+
+    color: #ad4d55;
+
+    padding-top: 3px;
+}
+
+
+.thank-item strong {
+
+    display: block;
+
+    font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        cursive;
+
+    font-size: 25px;
+
+    font-weight: normal;
+
+    color: #873f45;
+
+    margin-bottom: 4px;
+}
+
+
+/* =========================================================
+   BOOKMARK HIGHLIGHT
+========================================================= */
+
+.bookmark-note {
+
+    margin:
+        45px
+        0;
+
+    padding:
+        30px 32px;
+
+    border-left:
+        3px solid #ad4d55;
+
+    background:
+        rgba(255,255,255,.22);
+
+    box-shadow:
+        inset 0 0 25px rgba(120,70,40,.04);
+}
+
+
+.bookmark-note strong {
+
+    font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        cursive;
+
+    font-size: 28px;
+
+    color: #873f45;
+
+    font-weight: normal;
+}
+
+
+.bookmark-note p {
+
+    margin-top: 10px;
+
+    font-size: 16px;
+
+    line-height: 1.85;
+}
+
+
+/* =========================================================
+   CLOSING
+========================================================= */
+
+.closing {
+
+    margin-top: 60px;
+
+    padding-top: 35px;
+
+    border-top:
+        1px dashed #a97662;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 18px;
+
+    line-height: 2;
+
+    color: #54382f;
+}
+
+
+.closing-emphasis {
+
+    font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        cursive;
+
+    font-size: 30px;
+
+    color: #873f45;
+
+    margin:
+        25px 0;
+}
+
+
+/*
+ IMPORTANT:
+ left aligned.
+ Not centered.
+ Because this is a letter.
+ */
+
+.signature {
+
+    margin-top: 45px;
+
+    text-align: left;
+
+    font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        cursive;
+
+    font-size: 31px;
+
+    line-height: 1.55;
+
+    color: #70443c;
+}
+
+
+.final-heart {
+
+    color: #a43b46;
+
+    font-size: 22px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:650px) {
+
+    .envelope-wrap {
+        width: 290px;
+        height: 200px;
+    }
+
+    .bottom-fold {
+        border-left-width: 145px;
+        border-right-width: 145px;
+        border-bottom-width: 110px;
+    }
+
+    .left-fold {
+        border-left-width: 145px;
+        border-top-width: 100px;
+        border-bottom-width: 100px;
+    }
+
+    .right-fold {
+        border-right-width: 145px;
+        border-top-width: 100px;
+        border-bottom-width: 100px;
+    }
+
+    .top-flap {
+        border-left-width: 145px;
+        border-right-width: 145px;
+        border-top-width: 115px;
+    }
+
+    .full-letter {
+
+        width: 94vw;
+
+        padding:
+            55px 25px;
+
+        min-height: auto;
+    }
+
+    .thank-item {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .thank-item strong {
+        font-size: 22px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ======================================================
+     BACKGROUND
+====================================================== -->
+
+<div class="doodles">
+
+    <div class="doodle star d1"></div>
+    <div class="doodle heart d2"></div>
+    <div class="doodle star d3"></div>
+    <div class="doodle heart d4"></div>
+    <div class="doodle cloud d5"></div>
+    <div class="doodle star d6"></div>
+    <div class="doodle heart d7"></div>
+    <div class="doodle star d8"></div>
+    <div class="doodle heart d9"></div>
+    <div class="doodle cloud d10"></div>
+    <div class="doodle star d11"></div>
+    <div class="doodle heart d12"></div>
+    <div class="doodle star d13"></div>
+    <div class="doodle heart d14"></div>
+    <div class="doodle star d15"></div>
+    <div class="doodle heart d16"></div>
+
+</div>
+
+
+<!-- ======================================================
+     ENVELOPE SCENE
+====================================================== -->
+
+<div class="scene" id="scene">
+
+
+    <div class="envelope-wrap" id="envelopeWrap">
+
+
+        <div class="envelope">
+
+
+            <div class="letter-paper"></div>
+
+
+            <div class="left-fold"></div>
+
+            <div class="right-fold"></div>
+
+            <div class="bottom-fold"></div>
+
+
+            <div class="top-flap"></div>
+
+
+            <div class="seal">
+                ♥
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <div class="open-text">
+        TAP TO OPEN
+    </div>
+
+
+    <!-- ==================================================
+         FULL LETTER
+    ================================================== -->
+
+    <article class="full-letter" id="fullLetter">
+
+        <div class="letter-inner">
+
+
+            <div class="eyebrow">
+                WRITTEN WITH GRATITUDE
+            </div>
+
+
+            <h1>
+                Thank You, Ma'am
+            </h1>
+
+
+            <div class="salutation">
+                Dear Ma'am,
+            </div>
+
+
+            <div class="thanks">
+
+
+                <!-- 01 -->
+
+                <div class="thank-item">
+
+                    <div class="number">01</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for giving me a voice.
+                        </strong>
+
+                        Before I became comfortable speaking in front
+                        of people, there were so many moments when I
+                        would wonder whether my words were good enough
+                        to be heard. You never made me feel that way.
+                        You gave me opportunities to speak, encouraged
+                        me when I hesitated, and somehow made a stage
+                        feel less like a place to be judged and more
+                        like a place where I was allowed to exist.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 02 -->
+
+                <div class="thank-item">
+
+                    <div class="number">02</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for teaching me confidence.
+                        </strong>
+
+                        The confidence I have today did not appear
+                        overnight. It grew through hundreds of tiny
+                        moments — a little encouragement here, a little
+                        reassurance there, and every opportunity you
+                        gave me to step forward instead of standing
+                        behind everyone else. You helped me discover
+                        that confidence is not about being fearless;
+                        sometimes it is simply deciding to speak
+                        despite the fear.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 03 -->
+
+                <div class="thank-item">
+
+                    <div class="number">03</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for teaching me English beyond the classroom.
+                        </strong>
+
+                        You did not simply teach me grammar, vocabulary,
+                        or how to construct a sentence. You taught me
+                        how language can become a bridge between what
+                        we think and what we are able to express. You
+                        helped make English feel natural to me, something
+                        I could actually live in rather than something
+                        I simply had to study.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 04 -->
+
+                <div class="thank-item">
+
+                    <div class="number">04</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for teaching me how to stand before a crowd.
+                        </strong>
+
+                        There was a time when speaking in front of a
+                        large audience felt enormous. Now, even when
+                        there are thousands of eyes looking back at me,
+                        I can find my words. Somewhere along the way,
+                        you taught me that a crowd is not something to
+                        fear. It is simply a collection of people waiting
+                        to hear what I have to say.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 05 -->
+
+                <div class="thank-item">
+
+                    <div class="number">05</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for believing in me.
+                        </strong>
+
+                        Sometimes another person's belief in us arrives
+                        before our own does. There have been moments
+                        when you seemed more certain about what I could
+                        become than I was myself. That kind of belief
+                        stays with a person. It becomes something they
+                        quietly carry into every new challenge.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 06 -->
+
+                <div class="thank-item">
+
+                    <div class="number">06</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for being someone I could look up to.
+                        </strong>
+
+                        You have shown me that being a wonderful teacher
+                        is not only about knowing your subject. It is
+                        about knowing when to encourage, when to listen,
+                        when to guide, and when to simply be present.
+                        Watching the way you teach has taught me things
+                        that no textbook ever could.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 07 -->
+
+                <div class="thank-item">
+
+                    <div class="number">07</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for listening to me.
+                        </strong>
+
+                        For listening to the serious things, the random
+                        things, the stories that probably did not need
+                        to be told, and all the thoughts that simply
+                        needed somewhere to go. Being able to speak
+                        without constantly wondering whether I was
+                        being too much is something I value more than
+                        I can properly explain.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 08 -->
+
+                <div class="thank-item">
+
+                    <div class="number">08</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for making me comfortable enough to be myself.
+                        </strong>
+
+                        There is something incredibly special about
+                        having a person around whom you do not have to
+                        carefully edit every sentence. You have created
+                        that kind of comfort for me. I can come to you
+                        with a thought, a question, a story, or simply
+                        a completely random conversation, and somehow
+                        it never feels like I need to become someone
+                        else first.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 09 -->
+
+                <div class="thank-item">
+
+                    <div class="number">09</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for guiding me whenever I needed direction.
+                        </strong>
+
+                        You have never made me feel like I needed to
+                        have everything figured out immediately. Instead,
+                        you have helped me look at things differently,
+                        find another way forward, and trust myself a
+                        little more. Sometimes guidance is not someone
+                        telling you where to go. Sometimes it is simply
+                        someone standing beside you until you can see
+                        the road again.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 10 -->
+
+                <div class="thank-item">
+
+                    <div class="number">10</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for being there when I needed you.
+                        </strong>
+
+                        There are people who are present only when
+                        everything is going well, and then there are
+                        people whose presence becomes comforting even
+                        before they say anything. You have become one
+                        of those people for me. Knowing that I could
+                        reach out when I needed guidance, reassurance,
+                        or simply someone who would listen has meant
+                        more than you probably realise.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 11 -->
+
+                <div class="thank-item">
+
+                    <div class="number">11</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for making me braver.
+                        </strong>
+
+                        Every stage, every anchoring opportunity, every
+                        time you encouraged me to speak a little louder
+                        and stand a little straighter — they added up.
+                        You kept opening little doors, and I kept walking
+                        through them. Looking back, I realise that so
+                        many things I can do comfortably today began
+                        with you asking me to try them once.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 12 -->
+
+                <div class="thank-item">
+
+                    <div class="number">12</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for making ordinary moments memorable.
+                        </strong>
+
+                        Not every important memory is something dramatic.
+                        Sometimes it is a conversation in an office,
+                        a laugh between two sentences, a piece of advice,
+                        or a tiny moment that seemed ordinary at the
+                        time. Somehow, those are often the moments
+                        that stay with us longest.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 13 -->
+
+                <div class="thank-item">
+
+                    <div class="number">13</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for seeing more in me than a student.
+                        </strong>
+
+                        You have made me feel seen as a person, not
+                        simply as someone sitting in a classroom. That
+                        distinction matters. It is one of the reasons
+                        conversations with you have always felt so
+                        meaningful to me, and why your words have a way
+                        of staying in my mind long after the conversation
+                        has ended.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 14 -->
+
+                <div class="thank-item">
+
+                    <div class="number">14</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for becoming a safe place.
+                        </strong>
+
+                        A teacher can teach a lesson, check a notebook,
+                        give marks, and go home. But sometimes, somehow,
+                        a teacher becomes someone whose presence itself
+                        feels reassuring. I am grateful that I have been
+                        able to experience that kind of connection with
+                        you — one built on trust, respect, and countless
+                        little conversations.
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOOKMARK -->
+
+                <div class="bookmark-note">
+
+                    <strong>
+                        And especially, thank you for the little things.
+                    </strong>
+
+                    <p>
+
+                        Like the magnetic bookmark.
+
+                        <br><br>
+
+                        I know it may have been a small thing to you.
+                        You had ordered a pack for yourself, looked at
+                        them, and simply thought that one of them should
+                        be mine. But that tiny thought meant so much to me.
+
+                        <br><br>
+
+                        It wasn't only the bookmark I received that day.
+                        It was the thought behind it — the fact that,
+                        somewhere outside the classroom, while looking
+                        at something you had bought for yourself,
+                        you thought of me.
+
+                        <br><br>
+
+                        I had wanted one for so long and kept putting
+                        off buying one. Somehow, you ended up giving me
+                        exactly the thing I had been wishing I would
+                        finally buy.
+
+                        <br><br>
+
+                        I think I will always remember that particular
+                        kind of kindness: being remembered when you
+                        weren't even there.
+
+                    </p>
+
+                </div>
+
+
+                <!-- 15 -->
+
+                <div class="thank-item">
+
+                    <div class="number">15</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for the little acts of kindness you probably forget.
+                        </strong>
+
+                        There are probably countless things you have
+                        done that you no longer remember. I remember
+                        some of them. Maybe not every exact sentence,
+                        but I remember how those moments made me feel.
+                        Sometimes that is what makes a memory precious:
+                        not the details, but the feeling it leaves behind.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 16 -->
+
+                <div class="thank-item">
+
+                    <div class="number">16</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for making me feel that my efforts mattered.
+                        </strong>
+
+                        There is something powerful about having a teacher
+                        notice not only the result but the effort behind
+                        it. Your appreciation has often made me want to
+                        try again, do better, and push myself further —
+                        not because I was afraid of disappointing you,
+                        but because your belief made me want to become
+                        worthy of it.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 17 -->
+
+                <div class="thank-item">
+
+                    <div class="number">17</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for being my favourite teacher.
+                        </strong>
+
+                        Not simply because you taught me a subject I love,
+                        but because somewhere between lessons, stages,
+                        conversations, laughter, advice, and ordinary
+                        school days, you became someone I genuinely
+                        admire and care about. That is a much bigger
+                        reason to call someone a favourite.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 18 -->
+
+                <div class="thank-item">
+
+                    <div class="number">18</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for being part of the person I am becoming.
+                        </strong>
+
+                        We often do not realise which people will leave
+                        fingerprints on our lives. Years from now, I may
+                        forget particular chapters from textbooks, but
+                        I don't think I will forget the teacher who taught
+                        me to stand in front of thousands and speak,
+                        the teacher who encouraged my voice, and the
+                        teacher who made me believe I could do more.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 19 -->
+
+                <div class="thank-item">
+
+                    <div class="number">19</div>
+
+                    <div>
+
+                        <strong>
+                            Thank you for being more than a teacher to me.
+                        </strong>
+
+                        I know the word “teacher” already means something
+                        incredibly important, but somehow it does not
+                        contain everything you have been. You have been
+                        a mentor, a guide, an encourager, a listener,
+                        and someone I could talk to without feeling like
+                        every conversation had to fit inside the boundaries
+                        of a classroom.
+
+                    </div>
+
+                </div>
+
+
+                <!-- 20 -->
+
+                <div class="thank-item">
+
+                    <div class="number">20</div>
+
+                    <div>
+
+                        <strong>
+                            And finally, thank you for simply being you.
+                        </strong>
+
+                        For being the person whose presence has made
+                        certain school days brighter, certain challenges
+                        easier, and certain dreams feel a little more
+                        possible. I don't think I can ever properly
+                        measure the impact of that. I can only hope
+                        that someday you realise just how much good
+                        you have quietly left behind in the people
+                        you have taught.
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 CLOSING
+            ================================================= -->
+
+            <div class="closing">
+
+                And the list continues...
+
+                <div class="closing-emphasis">
+
+                    Because twenty was never going to be enough.
+
+                </div>
+
+                There are too many little things you have done,
+                too many conversations I remember, too many moments
+                that have quietly found a permanent place in my memory,
+                and too many ways in which you have helped me become
+                a little more confident, a little more expressive,
+                and a little more willing to believe in myself.
+
+                <br><br>
+
+                I could keep writing and still probably find another
+                reason to say thank you.
+
+                <br><br>
+
+                So instead, I will simply say this:
+
+                <div class="closing-emphasis">
+
+                    You have a very special place in my heart,
+                    Ma'am — and no one could ever replace it.
+
+                </div>
+
+                Thank you for every lesson, every opportunity,
+                every conversation, every little act of kindness,
+                every time you believed in me, and every time you
+                reminded me that my voice deserved to be heard.
+
+                <br><br>
+
+                Some teachers teach you what is written on a board.
+
+                <br>
+
+                The rare ones teach you something about yourself.
+
+                <br><br>
+
+                I will always be grateful that I got the second kind.
+
+            </div>
+
+
+            <!-- =================================================
+                 SIGNATURE — LEFT ALIGNED
+            ================================================= -->
+
+            <div class="signature">
+
+                With lots and lots of love,<br>
+
+                Your favourite student,<br>
+
+                <strong>Phalguni</strong>
+                <span class="final-heart">♡</span>
+
+            </div>
+
+
+        </div>
+
+    </article>
+
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   OPENING SEQUENCE
+========================================================= */
+
+const scene =
+    document.getElementById("scene");
+
+const envelopeWrap =
+    document.getElementById("envelopeWrap");
+
+
+envelopeWrap.addEventListener(
+    "click",
+    function() {
+
+        /*
+         STEP 1:
+         envelope flap opens
+        */
+
+        scene.classList.add("open");
+
+
+        /*
+         STEP 2:
+         letter has risen out of
+         envelope, now unfold it
+        */
+
+        setTimeout(
+            function() {
+
+                scene.classList.add("unfold");
+
+            },
+            1900
+        );
+
+
+        /*
+         STEP 3:
+         remove fixed scene behaviour
+         so the letter can be scrolled
+        */
+
+        setTimeout(
+            function() {
+
+                document.body.style.overflowY =
+                    "auto";
+
+                scene.style.position =
+                    "absolute";
+
+                scene.style.minHeight =
+                    "100vh";
+
+            },
+            3400
+        );
+
+    }
+);
+
+</script>
+
+
+</body>
+</html>

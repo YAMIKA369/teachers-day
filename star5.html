@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Little Orbit — A Place I Can Always Return To</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+
+    background: #050505;
+
+    color: #e8e2d8;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =====================================================
+   ATMOSPHERE
+===================================================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            circle at 20% 25%,
+            rgba(255,255,255,.035),
+            transparent 26%
+        ),
+
+        radial-gradient(
+            circle at 80% 72%,
+            rgba(177,151,103,.045),
+            transparent 30%
+        );
+
+}
+
+
+/* =====================================================
+   FLOATING STARS
+===================================================== */
+
+.dust {
+
+    position: fixed;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: #d9d1c5;
+
+    opacity: .20;
+
+    pointer-events: none;
+
+    animation:
+        orbitDust 9s infinite ease-in-out;
+
+}
+
+.d1 {
+    left: 8%;
+    top: 18%;
+}
+
+.d2 {
+    left: 18%;
+    top: 75%;
+    animation-delay: 2s;
+}
+
+.d3 {
+    left: 33%;
+    top: 12%;
+    animation-delay: 4s;
+}
+
+.d4 {
+    left: 65%;
+    top: 24%;
+    animation-delay: 1s;
+}
+
+.d5 {
+    left: 87%;
+    top: 61%;
+    animation-delay: 3s;
+}
+
+.d6 {
+    left: 74%;
+    top: 88%;
+    animation-delay: 5s;
+}
+
+.d7 {
+    left: 45%;
+    top: 83%;
+    animation-delay: 6s;
+}
+
+.d8 {
+    left: 93%;
+    top: 30%;
+    animation-delay: 7s;
+}
+
+
+@keyframes orbitDust {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        opacity: .10;
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-14px)
+            scale(1.35);
+
+        opacity: .38;
+
+    }
+
+}
+
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    padding:
+        75px
+        8%
+        100px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.eyebrow {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .42em;
+
+    text-transform: uppercase;
+
+    color: #a89675;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease forwards;
+
+}
+
+
+.number {
+
+    margin-top: 16px;
+
+    font-size: 11px;
+
+    letter-spacing: .3em;
+
+    color: #68625a;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease .2s forwards;
+
+}
+
+
+.title {
+
+    margin-top: 27px;
+
+    text-align: center;
+
+    font-size:
+        clamp(40px, 7vw, 76px);
+
+    font-weight: normal;
+
+    line-height: .95;
+
+    letter-spacing: -.025em;
+
+    color: #eee9e0;
+
+    opacity: 0;
+
+    animation:
+        titleReveal 1.5s ease .35s forwards;
+
+}
+
+
+.subtitle {
+
+    margin-top: 21px;
+
+    text-align: center;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .3em;
+
+    text-transform: uppercase;
+
+    color: #8d806a;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease .8s forwards;
+
+}
+
+
+/* =====================================================
+   ORBIT SYMBOL
+===================================================== */
+
+.orbit {
+
+    position: relative;
+
+    margin-top: 43px;
+
+    width: 78px;
+    height: 78px;
+
+    border:
+        1px solid
+        rgba(168,150,117,.45);
+
+    border-radius: 50%;
+
+    opacity: 0;
+
+    animation:
+        orbitAppear 1.5s ease 1s forwards;
+
+}
+
+
+/* tilted second orbit */
+
+.orbit::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 9px;
+
+    border:
+        1px solid
+        rgba(168,150,117,.22);
+
+    border-radius: 50%;
+
+    transform:
+        rotate(58deg)
+        scaleX(1.55);
+
+}
+
+
+/* central point */
+
+.orbit::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 7px;
+    height: 7px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: #c9b78e;
+
+    box-shadow:
+        0 0 10px
+        rgba(201,183,142,.75),
+        0 0 25px
+        rgba(201,183,142,.35);
+
+}
+
+
+/* little orbiting point */
+
+.orbit-dot {
+
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #ddd3c1;
+
+    top: 3px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    box-shadow:
+        0 0 8px
+        rgba(221,211,193,.6);
+
+    animation:
+        orbitMove 5s linear infinite;
+
+}
+
+
+@keyframes orbitAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(.6)
+            rotate(-20deg);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1)
+            rotate(0deg);
+
+    }
+
+}
+
+
+@keyframes orbitMove {
+
+    from {
+
+        transform:
+            translateX(-50%)
+            rotate(0deg)
+            translateY(-35px);
+
+    }
+
+    to {
+
+        transform:
+            translateX(-50%)
+            rotate(360deg)
+            translateY(-35px);
+
+    }
+
+}
+
+
+/* =====================================================
+   STORY
+===================================================== */
+
+.story-wrap {
+
+    width: min(780px, 100%);
+
+    margin-top: 55px;
+
+    opacity: 0;
+
+    animation:
+        storyReveal 1.4s ease 1.2s forwards;
+
+}
+
+
+.story {
+
+    position: relative;
+
+    padding-left: 42px;
+
+    border-left:
+        1px solid
+        rgba(168,150,117,.35);
+
+}
+
+
+.story::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -4px;
+
+    top: 13px;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #b5a37e;
+
+    box-shadow:
+        0 0 10px
+        rgba(181,163,126,.65);
+
+}
+
+
+.story p {
+
+    font-size:
+        clamp(15px, 2vw, 17px);
+
+    line-height: 2.05;
+
+    color: #bdb6ab;
+
+    margin-bottom: 27px;
+
+}
+
+
+.story p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.highlight {
+
+    color: #e8dfd1;
+
+}
+
+
+.emphasis {
+
+    color: #c4ad82;
+
+    font-style: italic;
+
+}
+
+
+/* =====================================================
+   SMALL ORBIT NOTE
+===================================================== */
+
+.note {
+
+    margin-top: 55px;
+
+    padding: 28px 32px;
+
+    border:
+        1px solid
+        rgba(168,150,117,.20);
+
+    background:
+        rgba(255,255,255,.015);
+
+    text-align: center;
+
+}
+
+
+.note-label {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 8px;
+
+    letter-spacing: .34em;
+
+    color: #776c5c;
+
+    margin-bottom: 15px;
+
+}
+
+
+.note p {
+
+    margin: 0;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    color: #ddd4c7;
+
+    font-style: italic;
+
+}
+
+
+/* =====================================================
+   CLOSING
+===================================================== */
+
+.final-line {
+
+    max-width: 650px;
+
+    margin-top: 50px;
+
+    text-align: center;
+
+    font-size:
+        clamp(19px, 3vw, 27px);
+
+    line-height: 1.7;
+
+    font-style: italic;
+
+    color: #ded6ca;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.4s ease 2.2s forwards;
+
+}
+
+
+.final-line span {
+
+    color: #bba47a;
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.nav {
+
+    width: min(780px, 100%);
+
+    margin-top: 65px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease 2.5s forwards;
+
+}
+
+
+.nav a {
+
+    text-decoration: none;
+
+    color: #777066;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .22em;
+
+    text-transform: uppercase;
+
+    padding: 12px 8px;
+
+    transition:
+        color .3s ease,
+        letter-spacing .3s ease;
+
+}
+
+
+.nav a:hover {
+
+    color: #ded6ca;
+
+    letter-spacing: .28em;
+
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(18px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes titleReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes storyReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .page {
+
+        padding:
+            60px
+            6%
+            80px;
+
+    }
+
+    .story {
+
+        padding-left: 25px;
+
+    }
+
+    .note {
+
+        padding:
+            24px 20px;
+
+    }
+
+    .note p {
+
+        font-size: 16px;
+
+    }
+
+    .nav a {
+
+        font-size: 8px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     ATMOSPHERE
+===================================================== -->
+
+<div class="dust d1"></div>
+<div class="dust d2"></div>
+<div class="dust d3"></div>
+<div class="dust d4"></div>
+<div class="dust d5"></div>
+<div class="dust d6"></div>
+<div class="dust d7"></div>
+<div class="dust d8"></div>
+
+
+<main class="page">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================= -->
+
+    <div class="eyebrow">
+        The Constellation · V
+    </div>
+
+
+    <div class="number">
+        05 / 08
+    </div>
+
+
+    <h1 class="title">
+        The Little Orbit
+    </h1>
+
+
+    <div class="subtitle">
+        A Place I Can Always Return To
+    </div>
+
+
+    <!-- =================================================
+         ORBIT
+    ================================================= -->
+
+    <div class="orbit">
+
+        <div class="orbit-dot"></div>
+
+    </div>
+
+
+    <!-- =================================================
+         STORY
+    ================================================= -->
+
+    <div class="story-wrap">
+
+        <article class="story">
+
+
+            <p>
+
+                Not every important part of a bond
+                is made of big moments.
+
+            </p>
+
+
+            <p>
+
+                Sometimes it is made of the tiny,
+                almost forgettable things.
+
+            </p>
+
+
+            <p>
+
+                A message sent because I don't know
+                what to do.
+
+                A random thought I suddenly need
+                to tell someone.
+
+                A small achievement I want someone
+                to know about.
+
+            </p>
+
+
+            <p>
+
+                Sometimes it is as simple as making
+                something at home and immediately
+                wanting to send you a picture of it.
+
+            </p>
+
+
+            <p>
+
+                Somehow, you became one of the first
+                people I think of when something
+                happens in my little world.
+
+            </p>
+
+
+            <p>
+
+                And I don't think that happened
+                because you are my teacher.
+
+            </p>
+
+
+            <p>
+
+                It happened because somewhere along
+                the way, talking to you stopped feeling
+                like I needed to prepare the “right”
+                thing to say.
+
+            </p>
+
+
+            <p>
+
+                I could simply say,
+
+                <span class="emphasis">
+                    “Ma'am, this happened today.”
+                </span>
+
+            </p>
+
+
+            <p>
+
+                And somehow, that was enough.
+
+            </p>
+
+
+            <p>
+
+                There are things I have told you
+                because I knew you wouldn't immediately
+                judge me for them.
+
+            </p>
+
+
+            <p>
+
+                Even when I was nervous about telling
+                you something personal, you had this
+                way of making me feel that I could
+                still be myself around you.
+
+            </p>
+
+
+            <p>
+
+                You listened.
+
+                You questioned when you needed to.
+
+                You guided me when I needed guidance.
+
+                And sometimes, you simply listened.
+
+            </p>
+
+
+            <p>
+
+                That is a rare kind of comfort.
+
+            </p>
+
+
+            <p>
+
+                The kind where you don't have to
+                become a different version of yourself
+                before you walk through the door.
+
+            </p>
+
+
+            <p>
+
+                And maybe that is what this little
+                orbit means.
+
+            </p>
+
+
+            <p>
+
+                It isn't about being at the centre
+                of someone's world.
+
+            </p>
+
+
+            <p>
+
+                It is about knowing that somewhere
+                in the middle of everything else,
+
+                <span class="highlight">
+                    there is a place you can always
+                    return to.
+                </span>
+
+            </p>
+
+
+        </article>
+
+
+        <!-- =============================================
+             NOTE
+        ============================================= -->
+
+        <div class="note">
+
+            <div class="note-label">
+                THE LITTLE THINGS
+            </div>
+
+            <p>
+
+                Some people become part of your
+                important memories.
+
+                Some quietly become part of
+                your everyday life.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =================================================
+         CLOSING
+    ================================================= -->
+
+    <div class="final-line">
+
+        You became a small, steady orbit
+        in my very busy universe.
+
+        <br>
+
+        <span>
+            And I am grateful I always know
+            where to find you.
+        </span>
+
+    </div>
+
+
+    <!-- =================================================
+         NAVIGATION
+    ================================================= -->
+
+    <nav class="nav">
+
+
+        <a href="index.html">
+            ← Constellation
+        </a>
+
+
+        <a href="#"
+           onclick="completeStar('star5'); return false;">
+
+            Next Star →
+
+        </a>
+
+
+    </nav>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     COMPLETION SYSTEM
+===================================================== -->
+
+<script>
+
+
+function completeStar(currentStar) {
+
+
+    /* ----------------------------------------------
+       GET COMPLETED STARS
+    ---------------------------------------------- */
+
+    let completedStars =
+        JSON.parse(
+            localStorage.getItem("completedStars")
+        ) || [];
+
+
+    /* ----------------------------------------------
+       SAVE THIS STAR
+    ---------------------------------------------- */
+
+    if (
+        !completedStars.includes(currentStar)
+    ) {
+
+        completedStars.push(currentStar);
+
+    }
+
+
+    localStorage.setItem(
+        "completedStars",
+        JSON.stringify(completedStars)
+    );
+
+
+    /* ----------------------------------------------
+       ALL 8 COMPLETE?
+    ---------------------------------------------- */
+
+    if (completedStars.length >= 8) {
+
+        window.location.href =
+            "page9.html";
+
+        return;
+
+    }
+
+
+    /* ----------------------------------------------
+       STAR ORDER
+    ---------------------------------------------- */
+
+    const stars = [
+
+        "star1",
+        "star2",
+        "star3",
+        "star4",
+        "star5",
+        "star6",
+        "star7",
+        "star8"
+
+    ];
+
+
+    /* ----------------------------------------------
+       CURRENT STAR POSITION
+    ---------------------------------------------- */
+
+    let currentIndex =
+        stars.indexOf(currentStar);
+
+
+    /* ----------------------------------------------
+       FIND NEXT UNFINISHED STAR
+    ---------------------------------------------- */
+
+    for (
+        let i = 1;
+        i <= stars.length;
+        i++
+    ) {
+
+        let nextIndex =
+            (currentIndex + i) %
+            stars.length;
+
+
+        let nextStar =
+            stars[nextIndex];
+
+
+        if (
+            !completedStars.includes(nextStar)
+        ) {
+
+            window.location.href =
+                nextStar + ".html";
+
+            return;
+
+        }
+
+    }
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

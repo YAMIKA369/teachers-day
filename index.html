@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For the Teacher Who Gave Me a Voice</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+    background: #020306;
+    color: #eee8dc;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/* =====================================================
+   MAIN SKY
+===================================================== */
+
+#constellation-page {
+
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #111725 0%,
+            #080b12 45%,
+            #020306 100%
+        );
+
+    transition: opacity 1.2s ease;
+
+}
+
+
+/* =====================================================
+   STAR FIELD
+===================================================== */
+
+.star-field {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+}
+
+
+/* tiny background stars */
+
+.tiny-star {
+
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: #d9d0bc;
+
+    opacity: 0.45;
+
+    animation:
+        twinkle 3s infinite ease-in-out;
+
+}
+
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.2;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.75;
+        transform: scale(1.5);
+    }
+
+}
+
+
+/* =====================================================
+   OPENING MESSAGE
+===================================================== */
+
+.intro {
+
+    position: absolute;
+
+    z-index: 20;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    background: #020306;
+
+    animation:
+        introDisappear 2s ease 4.5s forwards;
+
+}
+
+
+.intro-text {
+
+    max-width: 650px;
+
+    padding: 30px;
+
+    color: #ddd4c5;
+
+    font-size:
+        clamp(20px, 2.3vw, 30px);
+
+    line-height: 1.7;
+
+    font-style: italic;
+
+    opacity: 0;
+
+    animation:
+        typeWriter 3.2s steps(55) 0.8s forwards;
+
+}
+
+
+/* =====================================================
+   INTRO ANIMATIONS
+===================================================== */
+
+@keyframes typeWriter {
+
+    from {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+
+}
+
+
+@keyframes introDisappear {
+
+    0% {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header {
+
+    position: absolute;
+
+    z-index: 5;
+
+    top: 6%;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    text-align: center;
+
+    opacity: 0;
+
+    animation:
+        appear 1.5s ease 5s forwards;
+
+}
+
+
+.header-small {
+
+    color: #8d816d;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 8px;
+
+    letter-spacing: 0.45em;
+
+    margin-bottom: 12px;
+
+}
+
+
+.header-title {
+
+    color: #ded5c4;
+
+    font-size:
+        clamp(20px, 2.5vw, 31px);
+
+    font-weight: normal;
+
+    letter-spacing: 0.03em;
+
+}
+
+
+.header-line {
+
+    width: 50px;
+
+    height: 1px;
+
+    margin: 14px auto;
+
+    background: #907e5d;
+
+}
+
+
+.header-subtitle {
+
+    color: #77705f;
+
+    font-size: 11px;
+
+    font-style: italic;
+
+}
+
+
+/* =====================================================
+   CONSTELLATION
+===================================================== */
+
+.constellation {
+
+    position: absolute;
+
+    inset: 0;
+
+    opacity: 0;
+
+    animation:
+        appear 2s ease 5.2s forwards;
+
+}
+
+
+/* =====================================================
+   MAIN STARS
+===================================================== */
+
+.memory-star {
+
+    position: absolute;
+
+    width: 18px;
+    height: 18px;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    background: #eee6d2;
+
+    box-shadow:
+        0 0 7px #eee6d2,
+        0 0 18px rgba(230,220,195,0.65),
+        0 0 35px rgba(230,220,195,0.25);
+
+    animation:
+        starPulse 3s infinite ease-in-out;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+
+}
+
+
+/* star center */
+
+.memory-star::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: white;
+
+}
+
+
+/* hover */
+
+.memory-star:hover {
+
+    transform: scale(1.8);
+
+    box-shadow:
+        0 0 12px #fff,
+        0 0 30px rgba(240,230,205,0.9),
+        0 0 55px rgba(240,230,205,0.4);
+
+}
+
+
+/* =====================================================
+   STAR POSITIONS
+===================================================== */
+
+.star1 {
+    left: 18%;
+    top: 37%;
+    animation-delay: 0s;
+}
+
+.star2 {
+    left: 31%;
+    top: 24%;
+    animation-delay: 0.7s;
+}
+
+.star3 {
+    left: 46%;
+    top: 34%;
+    animation-delay: 1.4s;
+}
+
+.star4 {
+    left: 62%;
+    top: 22%;
+    animation-delay: 2.1s;
+}
+
+.star5 {
+    left: 76%;
+    top: 37%;
+    animation-delay: 0.5s;
+}
+
+.star6 {
+    left: 68%;
+    top: 58%;
+    animation-delay: 1.1s;
+}
+
+.star7 {
+    left: 49%;
+    top: 68%;
+    animation-delay: 1.8s;
+}
+
+.star8 {
+    left: 28%;
+    top: 61%;
+    animation-delay: 2.5s;
+}
+
+
+/* =====================================================
+   STAR PULSE
+===================================================== */
+
+@keyframes starPulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 7px #eee6d2,
+            0 0 18px rgba(230,220,195,0.5);
+    }
+
+    50% {
+        box-shadow:
+            0 0 12px #fff,
+            0 0 30px rgba(230,220,195,0.9),
+            0 0 50px rgba(230,220,195,0.25);
+    }
+
+}
+
+
+/* =====================================================
+   STAR NUMBER
+===================================================== */
+
+.star-number {
+
+    position: absolute;
+
+    top: 25px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    color: #746c5d;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 7px;
+
+    letter-spacing: 0.15em;
+
+    opacity: 0;
+
+    transition: opacity 0.4s ease;
+
+}
+
+
+.memory-star:hover .star-number {
+
+    opacity: 1;
+
+}
+
+
+/* =====================================================
+   INSTRUCTION
+===================================================== */
+
+.instruction {
+
+    position: absolute;
+
+    z-index: 6;
+
+    bottom: 10%;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    text-align: center;
+
+    opacity: 0;
+
+    animation:
+        appear 1.5s ease 6s forwards;
+
+}
+
+
+.instruction-main {
+
+    color: #c1b6a2;
+
+    font-size: 12px;
+
+    letter-spacing: 0.05em;
+
+}
+
+
+.instruction-small {
+
+    margin-top: 8px;
+
+    color: #696354;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 7px;
+
+    letter-spacing: 0.25em;
+
+}
+
+
+/* =====================================================
+   SIDE LABEL
+===================================================== */
+
+.side-label {
+
+    position: absolute;
+
+    z-index: 5;
+
+    left: 4%;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%)
+        rotate(-90deg);
+
+    color: #504b41;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 7px;
+
+    letter-spacing: 0.35em;
+
+}
+
+
+/* =====================================================
+   BOTTOM LABEL
+===================================================== */
+
+.bottom-label {
+
+    position: absolute;
+
+    z-index: 5;
+
+    right: 4%;
+
+    bottom: 4%;
+
+    color: #504b41;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 7px;
+
+    letter-spacing: 0.25em;
+
+}
+
+
+/* =====================================================
+   APPEAR
+===================================================== */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .memory-star {
+        width: 15px;
+        height: 15px;
+    }
+
+    .side-label,
+    .bottom-label {
+        display: none;
+    }
+
+    .instruction {
+        bottom: 8%;
+        width: 90%;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div id="constellation-page">
+
+
+    <!-- =================================================
+         BACKGROUND STARS
+    ================================================== -->
+
+    <div class="star-field">
+
+        <span class="tiny-star" style="left:8%;top:18%;"></span>
+        <span class="tiny-star" style="left:13%;top:70%;"></span>
+        <span class="tiny-star" style="left:21%;top:12%;"></span>
+        <span class="tiny-star" style="left:37%;top:15%;"></span>
+        <span class="tiny-star" style="left:55%;top:12%;"></span>
+        <span class="tiny-star" style="left:84%;top:18%;"></span>
+        <span class="tiny-star" style="left:91%;top:48%;"></span>
+        <span class="tiny-star" style="left:85%;top:72%;"></span>
+        <span class="tiny-star" style="left:13%;top:47%;"></span>
+        <span class="tiny-star" style="left:40%;top:82%;"></span>
+        <span class="tiny-star" style="left:58%;top:82%;"></span>
+        <span class="tiny-star" style="left:78%;top:83%;"></span>
+
+    </div>
+
+
+    <!-- =================================================
+         OPENING MESSAGE
+    ================================================== -->
+
+    <div class="intro">
+
+        <div class="intro-text">
+
+            Some people teach you lessons.<br>
+
+            Some people become part of<br>
+
+            the person you grow into.
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <header class="header">
+
+        <div class="header-small">
+            A LITTLE CONSTELLATION OF GRATITUDE
+        </div>
+
+        <h1 class="header-title">
+            For the Teacher Who Gave Me a Voice
+        </h1>
+
+        <div class="header-line"></div>
+
+        <p class="header-subtitle">
+            Eight moments. One constellation.
+        </p>
+
+    </header>
+
+
+    <!-- =================================================
+         CONSTELLATION
+    ================================================== -->
+
+    <main class="constellation">
+
+
+        <!-- STAR 1 -->
+
+        <a
+            href="star1.html"
+            class="memory-star star1"
+            aria-label="Star One">
+
+            <span class="star-number">
+                I
+            </span>
+
+        </a>
+
+
+        <!-- STAR 2 -->
+
+        <a
+            href="star2.html"
+            class="memory-star star2"
+            aria-label="Star Two">
+
+            <span class="star-number">
+                II
+            </span>
+
+        </a>
+
+
+        <!-- STAR 3 -->
+
+        <a
+            href="star3.html"
+            class="memory-star star3"
+            aria-label="Star Three">
+
+            <span class="star-number">
+                III
+            </span>
+
+        </a>
+
+
+        <!-- STAR 4 -->
+
+        <a
+            href="star4.html"
+            class="memory-star star4"
+            aria-label="Star Four">
+
+            <span class="star-number">
+                IV
+            </span>
+
+        </a>
+
+
+        <!-- STAR 5 -->
+
+        <a
+            href="star5.html"
+            class="memory-star star5"
+            aria-label="Star Five">
+
+            <span class="star-number">
+                V
+            </span>
+
+        </a>
+
+
+        <!-- STAR 6 -->
+
+        <a
+            href="star6.html"
+            class="memory-star star6"
+            aria-label="Star Six">
+
+            <span class="star-number">
+                VI
+            </span>
+
+        </a>
+
+
+        <!-- STAR 7 -->
+
+        <a
+            href="star7.html"
+            class="memory-star star7"
+            aria-label="Star Seven">
+
+            <span class="star-number">
+                VII
+            </span>
+
+        </a>
+
+
+        <!-- STAR 8 -->
+
+        <a
+            href="star8.html"
+            class="memory-star star8"
+            aria-label="Star Eight">
+
+            <span class="star-number">
+                VIII
+            </span>
+
+        </a>
+
+
+    </main>
+
+
+    <!-- =================================================
+         INSTRUCTION
+    ================================================== -->
+
+    <div class="instruction">
+
+        <p class="instruction-main">
+            Every star holds a story.
+        </p>
+
+        <p class="instruction-small">
+            CLICK A STAR TO BEGIN
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         SIDE TEXT
+    ================================================== -->
+
+    <div class="side-label">
+        LESSONS THAT NEVER MADE IT INTO A TEXTBOOK
+    </div>
+
+
+    <div class="bottom-label">
+        TEACHER'S DAY · 2026
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

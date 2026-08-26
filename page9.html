@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>The Microphone</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #000;
+    color: white;
+    overflow: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/* =========================
+   SKY
+========================= */
+
+.sky {
+    position: fixed;
+    inset: 0;
+    background: #000;
+}
+
+
+/* tiny background stars */
+
+.background-star {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    background: white;
+    border-radius: 50%;
+
+    opacity: 0.3;
+
+    animation: twinkle 2.5s infinite alternate;
+}
+
+@keyframes twinkle {
+
+    from {
+        opacity: 0.15;
+    }
+
+    to {
+        opacity: 0.6;
+    }
+
+}
+
+
+/* =========================
+   CONSTELLATION
+========================= */
+
+.constellation {
+    position: fixed;
+    inset: 0;
+
+    opacity: 0;
+
+    animation:
+        appear 2s ease 1s forwards;
+}
+
+@keyframes appear {
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================
+   STARS
+========================= */
+
+.star {
+
+    position: absolute;
+
+    width: 7px;
+    height: 7px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 7px white,
+        0 0 15px rgba(255,255,255,.7);
+
+    z-index: 5;
+
+    transition:
+        left 1.8s ease,
+        top 1.8s ease,
+        box-shadow .5s ease;
+
+}
+
+
+/* =========================
+   RANDOM START POSITIONS
+========================= */
+
+#s1  { left: 12%; top: 25%; }
+#s2  { left: 80%; top: 18%; }
+#s3  { left: 25%; top: 75%; }
+#s4  { left: 70%; top: 70%; }
+#s5  { left: 45%; top: 15%; }
+#s6  { left: 90%; top: 50%; }
+#s7  { left: 18%; top: 50%; }
+#s8  { left: 60%; top: 85%; }
+#s9  { left: 35%; top: 30%; }
+#s10 { left: 75%; top: 40%; }
+#s11 { left: 50%; top: 80%; }
+#s12 { left: 30%; top: 60%; }
+#s13 { left: 85%; top: 85%; }
+#s14 { left: 55%; top: 25%; }
+#s15 { left: 10%; top: 85%; }
+
+
+/* =========================
+   FINAL MICROPHONE SHAPE
+========================= */
+
+/*
+        1   2   3
+      4           5
+     6             7
+     8             9
+      10         11
+        12  13
+           14
+        15
+*/
+
+
+.mic #s1  { left: 47%; top: 25%; }
+.mic #s2  { left: 50%; top: 22%; }
+.mic #s3  { left: 53%; top: 25%; }
+
+.mic #s4  { left: 44%; top: 32%; }
+.mic #s5  { left: 56%; top: 32%; }
+
+.mic #s6  { left: 43%; top: 42%; }
+.mic #s7  { left: 57%; top: 42%; }
+
+.mic #s8  { left: 44%; top: 52%; }
+.mic #s9  { left: 56%; top: 52%; }
+
+.mic #s10 { left: 46%; top: 60%; }
+.mic #s11 { left: 54%; top: 60%; }
+
+.mic #s12 { left: 48%; top: 66%; }
+.mic #s13 { left: 52%; top: 66%; }
+
+.mic #s14 {
+    left: 50%;
+    top: 75%;
+}
+
+.mic #s15 {
+    left: 50%;
+    top: 84%;
+}
+
+
+/* =========================
+   CONNECTING LINES
+========================= */
+
+.lines {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    z-index: 2;
+
+    transition:
+        opacity .5s ease;
+}
+
+.mic .lines {
+    opacity: 1;
+}
+
+
+/* individual microphone lines */
+
+.line {
+
+    stroke: white;
+
+    stroke-width: 1.4;
+
+    fill: none;
+
+    filter:
+        drop-shadow(0 0 4px white);
+
+    stroke-dasharray: 1000;
+
+    stroke-dashoffset: 1000;
+
+}
+
+
+/*
+   Each line appears quickly
+   one after another.
+*/
+
+.mic .line1 {
+    animation:
+        draw .35s ease .1s forwards;
+}
+
+.mic .line2 {
+    animation:
+        draw .35s ease .35s forwards;
+}
+
+.mic .line3 {
+    animation:
+        draw .35s ease .6s forwards;
+}
+
+.mic .line4 {
+    animation:
+        draw .35s ease .85s forwards;
+}
+
+.mic .line5 {
+    animation:
+        draw .35s ease 1.1s forwards;
+}
+
+.mic .line6 {
+    animation:
+        draw .35s ease 1.35s forwards;
+}
+
+.mic .line7 {
+    animation:
+        draw .35s ease 1.6s forwards;
+}
+
+.mic .line8 {
+    animation:
+        draw .35s ease 1.85s forwards;
+}
+
+.mic .line9 {
+    animation:
+        draw .35s ease 2.1s forwards;
+}
+
+.mic .line10 {
+    animation:
+        draw .35s ease 2.35s forwards;
+}
+
+.mic .line11 {
+    animation:
+        draw .35s ease 2.6s forwards;
+}
+
+.mic .line12 {
+    animation:
+        draw .35s ease 2.85s forwards;
+}
+
+.mic .line13 {
+    animation:
+        draw .35s ease 3.1s forwards;
+}
+
+.mic .line14 {
+    animation:
+        draw .35s ease 3.35s forwards;
+}
+
+@keyframes draw {
+
+    to {
+        stroke-dashoffset: 0;
+    }
+
+}
+
+
+/* =========================
+   MICROPHONE GLOW
+========================= */
+
+.glow {
+
+    position: fixed;
+
+    left: 50%;
+    top: 50%;
+
+    width: 330px;
+    height: 500px;
+
+    transform:
+        translate(-50%, -50%);
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(255,255,255,.13),
+            transparent 65%
+        );
+
+    opacity: 0;
+
+    pointer-events: none;
+
+}
+
+.mic .glow {
+
+    animation:
+        glowMic 1.5s ease 4s forwards;
+
+}
+
+@keyframes glowMic {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #000;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 20;
+
+    transition:
+        opacity 1.5s ease;
+
+}
+
+.message.show {
+
+    opacity: 1;
+
+    pointer-events: auto;
+
+}
+
+
+.message-content {
+
+    max-width: 700px;
+
+}
+
+
+.label {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    color: #9c896c;
+
+    margin-bottom: 25px;
+
+}
+
+
+h1 {
+
+    font-size:
+        clamp(30px, 6vw, 58px);
+
+    font-weight: normal;
+
+    line-height: 1.15;
+
+    margin-bottom: 30px;
+
+}
+
+
+.message p {
+
+    font-size: 17px;
+
+    line-height: 1.9;
+
+    color: #c8c2ba;
+
+}
+
+
+.message strong {
+
+    color: white;
+
+    font-weight: normal;
+
+}
+
+
+/* =========================
+   CONTINUE
+========================= */
+
+.continue {
+
+    display: inline-block;
+
+    margin-top: 38px;
+
+    padding: 13px 27px;
+
+    border:
+        1px solid #75654d;
+
+    color: #c7b695;
+
+    text-decoration: none;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    transition:
+        .3s ease;
+
+}
+
+.continue:hover {
+
+    color: white;
+
+    border-color: white;
+
+    box-shadow:
+        0 0 20px rgba(255,255,255,.15);
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .message {
+
+        align-items: flex-start;
+
+        overflow-y: auto;
+
+        padding-top: 70px;
+
+        padding-bottom: 70px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="sky"></div>
+
+
+<div
+    class="constellation"
+    id="constellation"
+>
+
+
+    <!-- 15 STARS -->
+
+    <div class="star" id="s1"></div>
+    <div class="star" id="s2"></div>
+    <div class="star" id="s3"></div>
+    <div class="star" id="s4"></div>
+    <div class="star" id="s5"></div>
+    <div class="star" id="s6"></div>
+    <div class="star" id="s7"></div>
+    <div class="star" id="s8"></div>
+    <div class="star" id="s9"></div>
+    <div class="star" id="s10"></div>
+    <div class="star" id="s11"></div>
+    <div class="star" id="s12"></div>
+    <div class="star" id="s13"></div>
+    <div class="star" id="s14"></div>
+    <div class="star" id="s15"></div>
+
+
+    <!--
+        LINES CONNECT
+        STAR 1 → 2 → 3 → ...
+    -->
+
+    <svg
+        class="lines"
+        viewBox="0 0 1000 1000"
+        preserveAspectRatio="none"
+    >
+
+        <!-- top -->
+
+        <line
+            class="line line1"
+            x1="470"
+            y1="250"
+            x2="500"
+            y2="220"
+        />
+
+        <line
+            class="line line2"
+            x1="500"
+            y1="220"
+            x2="530"
+            y2="250"
+        />
+
+
+        <!-- upper sides -->
+
+        <line
+            class="line line3"
+            x1="470"
+            y1="250"
+            x2="440"
+            y2="320"
+        />
+
+        <line
+            class="line line4"
+            x1="530"
+            y1="250"
+            x2="560"
+            y2="320"
+        />
+
+
+        <!-- middle -->
+
+        <line
+            class="line line5"
+            x1="440"
+            y1="320"
+            x2="430"
+            y2="420"
+        />
+
+        <line
+            class="line line6"
+            x1="560"
+            y1="320"
+            x2="570"
+            y2="420"
+        />
+
+
+        <!-- lower microphone -->
+
+        <line
+            class="line line7"
+            x1="430"
+            y1="420"
+            x2="440"
+            y2="520"
+        />
+
+        <line
+            class="line line8"
+            x1="570"
+            y1="420"
+            x2="560"
+            y2="520"
+        />
+
+
+        <!-- bottom head -->
+
+        <line
+            class="line line9"
+            x1="440"
+            y1="520"
+            x2="460"
+            y2="600"
+        />
+
+        <line
+            class="line line10"
+            x1="560"
+            y1="520"
+            x2="540"
+            y2="600"
+        />
+
+
+        <!-- bottom curve -->
+
+        <line
+            class="line line11"
+            x1="460"
+            y1="600"
+            x2="480"
+            y2="660"
+        />
+
+        <line
+            class="line line12"
+            x1="540"
+            y1="600"
+            x2="520"
+            y2="660"
+        />
+
+        <line
+            class="line line13"
+            x1="480"
+            y1="660"
+            x2="520"
+            y2="660"
+        />
+
+
+        <!-- stem -->
+
+        <line
+            class="line line14"
+            x1="500"
+            y1="660"
+            x2="500"
+            y2="840"
+        />
+
+    </svg>
+
+
+    <div class="glow"></div>
+
+</div>
+
+
+
+<!-- =========================
+     FINAL MESSAGE
+========================= -->
+
+<div
+    class="message"
+    id="message"
+>
+
+    <div class="message-content">
+
+        <div class="label">
+            THE VOICE
+        </div>
+
+
+        <h1>
+            Do you know<br>
+            why the microphone stayed?
+        </h1>
+
+
+        <p>
+
+            Because some beginnings are so small
+            that we don't realise they are beginnings
+            until we look back.
+
+            <br><br>
+
+            Somewhere between the first script,
+            the first stage, and the first time I
+            dared to speak without being afraid,
+
+            <strong>
+                you gave me something that
+                was never written in any script.
+            </strong>
+
+            <br><br>
+
+            A voice.
+
+            <br><br>
+
+            Not simply the ability to speak,
+            but the courage to let myself be heard.
+
+            <br><br>
+
+            And every time I stand behind a microphone
+            now, there is a tiny piece of that first
+            encouragement standing there with me.
+
+            <br><br>
+
+            So perhaps this isn't really a microphone.
+
+            <br><br>
+
+            Perhaps it is a reminder of the moment
+            someone taught a quiet girl that
+            <strong>
+                her voice deserved a place in the room.
+            </strong>
+
+        </p>
+
+
+        <a
+            href="gift.html"
+            class="continue"
+        >
+            CONTINUE →
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+/* =========================
+   BACKGROUND STARS
+========================= */
+
+const sky =
+    document.querySelector(".sky");
+
+for (
+    let i = 0;
+    i < 100;
+    i++
+) {
+
+    const star =
+        document.createElement("div");
+
+    star.className =
+        "background-star";
+
+    star.style.left =
+        Math.random() * 100 + "%";
+
+    star.style.top =
+        Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    sky.appendChild(star);
+
+}
+
+
+/* =========================
+   START MICROPHONE
+========================= */
+
+const constellation =
+    document.getElementById(
+        "constellation"
+    );
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+
+/*
+    After the page opens,
+    move all 15 stars into
+    the microphone.
+*/
+
+setTimeout(() => {
+
+    constellation.classList.add(
+        "mic"
+    );
+
+}, 2500);
+
+
+/*
+    After the stars connect
+    and glow, show the message.
+*/
+
+setTimeout(() => {
+
+    message.classList.add(
+        "show"
+    );
+
+}, 8500);
+
+
+</script>
+
+
+</body>
+
+</html>

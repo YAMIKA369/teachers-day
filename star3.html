@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Guiding Light — The Way Forward</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+
+    background: #050505;
+
+    color: #e8e2d8;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =====================================================
+   ATMOSPHERE
+===================================================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            circle at 18% 20%,
+            rgba(255,255,255,.035),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 82% 75%,
+            rgba(180,155,105,.04),
+            transparent 30%
+        );
+
+}
+
+
+/* =====================================================
+   STARS / DUST
+===================================================== */
+
+.dust {
+
+    position: fixed;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: #d9d1c5;
+
+    opacity: .22;
+
+    pointer-events: none;
+
+    animation:
+        drift 10s infinite ease-in-out;
+
+}
+
+.d1 {
+    left: 8%;
+    top: 18%;
+}
+
+.d2 {
+    left: 19%;
+    top: 71%;
+    animation-delay: 2s;
+}
+
+.d3 {
+    left: 37%;
+    top: 11%;
+    animation-delay: 4s;
+}
+
+.d4 {
+    left: 63%;
+    top: 26%;
+    animation-delay: 1s;
+}
+
+.d5 {
+    left: 86%;
+    top: 63%;
+    animation-delay: 3s;
+}
+
+.d6 {
+    left: 72%;
+    top: 88%;
+    animation-delay: 5s;
+}
+
+.d7 {
+    left: 48%;
+    top: 82%;
+    animation-delay: 7s;
+}
+
+
+@keyframes drift {
+
+    0%,
+    100% {
+
+        transform: translateY(0);
+
+        opacity: .10;
+
+    }
+
+    50% {
+
+        transform: translateY(-16px);
+
+        opacity: .38;
+
+    }
+
+}
+
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    padding:
+        75px
+        8%
+        100px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.eyebrow {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .42em;
+
+    text-transform: uppercase;
+
+    color: #a89675;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease forwards;
+
+}
+
+
+.number {
+
+    margin-top: 16px;
+
+    font-size: 11px;
+
+    letter-spacing: .3em;
+
+    color: #68625a;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease .2s forwards;
+
+}
+
+
+.title {
+
+    margin-top: 27px;
+
+    text-align: center;
+
+    font-size:
+        clamp(40px, 7vw, 76px);
+
+    font-weight: normal;
+
+    line-height: .95;
+
+    letter-spacing: -.025em;
+
+    color: #eee9e0;
+
+    opacity: 0;
+
+    animation:
+        titleReveal 1.5s ease .35s forwards;
+
+}
+
+
+.subtitle {
+
+    margin-top: 21px;
+
+    text-align: center;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .3em;
+
+    text-transform: uppercase;
+
+    color: #8d806a;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease .8s forwards;
+
+}
+
+
+/* =====================================================
+   GUIDING LIGHT SYMBOL
+===================================================== */
+
+.light {
+
+    position: relative;
+
+    margin-top: 45px;
+
+    width: 58px;
+
+    height: 58px;
+
+    border-radius: 50%;
+
+    opacity: 0;
+
+    animation:
+        lightAppear 1.6s ease 1s forwards;
+
+}
+
+
+/* central light */
+
+.light::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 8px;
+    height: 8px;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: #ddd0b5;
+
+    box-shadow:
+        0 0 10px #c6b48e,
+        0 0 24px rgba(198,180,142,.55),
+        0 0 45px rgba(198,180,142,.25);
+
+}
+
+
+/* surrounding rings */
+
+.light::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 5px;
+
+    border:
+        1px solid
+        rgba(180,160,120,.4);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 10px
+        rgba(180,160,120,.025),
+        0 0 0 20px
+        rgba(180,160,120,.018);
+
+}
+
+
+@keyframes lightAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(.5);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+
+    }
+
+}
+
+
+/* =====================================================
+   STORY
+===================================================== */
+
+.story-wrap {
+
+    width: min(780px, 100%);
+
+    margin-top: 55px;
+
+    opacity: 0;
+
+    animation:
+        storyReveal 1.4s ease 1.2s forwards;
+
+}
+
+
+.story {
+
+    position: relative;
+
+    padding-left: 42px;
+
+    border-left:
+        1px solid
+        rgba(168,150,117,.35);
+
+}
+
+
+.story::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -4px;
+
+    top: 13px;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #b5a37e;
+
+    box-shadow:
+        0 0 10px
+        rgba(181,163,126,.65);
+
+}
+
+
+.story p {
+
+    font-size:
+        clamp(15px, 2vw, 17px);
+
+    line-height: 2.05;
+
+    color: #bdb6ab;
+
+    margin-bottom: 27px;
+
+}
+
+
+.story p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.highlight {
+
+    color: #e8dfd1;
+
+}
+
+
+.emphasis {
+
+    color: #c4ad82;
+
+    font-style: italic;
+
+}
+
+
+/* =====================================================
+   LITTLE NOTE
+===================================================== */
+
+.note {
+
+    margin-top: 55px;
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+}
+
+
+.note-line {
+
+    flex: 1;
+
+    height: 1px;
+
+    background:
+        rgba(168,150,117,.22);
+
+}
+
+
+.note-text {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 8px;
+
+    letter-spacing: .28em;
+
+    text-transform: uppercase;
+
+    color: #756b5d;
+
+    white-space: nowrap;
+
+}
+
+
+/* =====================================================
+   FINAL QUOTE
+===================================================== */
+
+.final-line {
+
+    max-width: 650px;
+
+    margin-top: 48px;
+
+    text-align: center;
+
+    font-size:
+        clamp(19px, 3vw, 27px);
+
+    line-height: 1.7;
+
+    font-style: italic;
+
+    color: #ded6ca;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.4s ease 2.2s forwards;
+
+}
+
+
+.final-line span {
+
+    color: #bba47a;
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.nav {
+
+    width: min(780px, 100%);
+
+    margin-top: 65px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease 2.5s forwards;
+
+}
+
+
+.nav a {
+
+    text-decoration: none;
+
+    color: #777066;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .22em;
+
+    text-transform: uppercase;
+
+    padding: 12px 8px;
+
+    transition:
+        color .3s ease,
+        letter-spacing .3s ease;
+
+}
+
+
+.nav a:hover {
+
+    color: #ded6ca;
+
+    letter-spacing: .28em;
+
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(18px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes titleReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes storyReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .page {
+
+        padding:
+            60px
+            6%
+            80px;
+
+    }
+
+    .story {
+
+        padding-left: 25px;
+
+    }
+
+    .note-text {
+
+        font-size: 7px;
+
+        letter-spacing: .18em;
+
+    }
+
+    .nav a {
+
+        font-size: 8px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     ATMOSPHERE
+===================================================== -->
+
+<div class="dust d1"></div>
+<div class="dust d2"></div>
+<div class="dust d3"></div>
+<div class="dust d4"></div>
+<div class="dust d5"></div>
+<div class="dust d6"></div>
+<div class="dust d7"></div>
+
+
+<main class="page">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================= -->
+
+    <div class="eyebrow">
+        The Constellation · III
+    </div>
+
+
+    <div class="number">
+        03 / 08
+    </div>
+
+
+    <h1 class="title">
+        The Guiding Light
+    </h1>
+
+
+    <div class="subtitle">
+        The Way Forward
+    </div>
+
+
+    <!-- =================================================
+         LIGHT SYMBOL
+    ================================================= -->
+
+    <div class="light"></div>
+
+
+    <!-- =================================================
+         STORY
+    ================================================= -->
+
+    <div class="story-wrap">
+
+        <article class="story">
+
+
+            <p>
+
+                Sometimes the hardest part isn't
+                knowing that something is difficult.
+
+                It's knowing where to begin.
+
+            </p>
+
+
+            <p>
+
+                There were days when PCM felt
+                impossibly large.
+
+                Days when I looked at everything
+                waiting to be studied and thought,
+
+                <span class="emphasis">
+                    “I can't do this.”
+                </span>
+
+            </p>
+
+
+            <p>
+
+                I remember one particular time
+                when I told you exactly that.
+
+                I was tired.
+
+                I was overwhelmed.
+
+                And for a moment, I genuinely
+                wondered whether I should give up.
+
+            </p>
+
+
+            <p>
+
+                You didn't tell me to finish everything.
+
+                You didn't tell me to suddenly become
+                more disciplined or somehow find
+                endless motivation.
+
+            </p>
+
+
+            <p>
+
+                You simply told me to begin
+                <span class="highlight">in bits.</span>
+
+            </p>
+
+
+            <p>
+
+                One small part.
+
+                One little step.
+
+                And then another.
+
+            </p>
+
+
+            <p>
+
+                Somehow, something that had looked
+                like an entire mountain became
+                something I could actually climb.
+
+            </p>
+
+
+            <p>
+
+                And then came the words that mattered
+                even more:
+
+                <span class="emphasis">
+                    “If you have any other doubt,
+                    just text me. We'll solve it together.”
+                </span>
+
+            </p>
+
+
+            <p>
+
+                That is something I have carried
+                with me ever since.
+
+            </p>
+
+
+            <p>
+
+                You never had to walk the entire road
+                for me.
+
+                You just had a way of making the
+                next few steps visible.
+
+            </p>
+
+
+            <p>
+
+                And whenever I couldn't see
+                what came next,
+
+                I knew who I could ask.
+
+            </p>
+
+
+            <p>
+
+                You became the person I could go to
+                when my thoughts were louder than
+                my plans.
+
+            </p>
+
+
+        </article>
+
+
+        <!-- =============================================
+             SMALL NOTE
+        ============================================= -->
+
+        <div class="note">
+
+            <div class="note-line"></div>
+
+            <div class="note-text">
+                not the destination · the direction
+            </div>
+
+            <div class="note-line"></div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =================================================
+         CLOSING
+    ================================================= -->
+
+    <div class="final-line">
+
+        You never gave me a map.
+
+        <br>
+
+        <span>
+            You taught me how to find my way.
+        </span>
+
+    </div>
+
+
+    <!-- =================================================
+         NAVIGATION
+    ================================================= -->
+
+    <nav class="nav">
+
+
+        <a href="index.html">
+            ← Constellation
+        </a>
+
+
+        <a href="#"
+           onclick="completeStar('star3'); return false;">
+
+            Next Star →
+
+        </a>
+
+
+    </nav>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     COMPLETION SYSTEM
+===================================================== -->
+
+<script>
+
+
+function completeStar(currentStar) {
+
+
+    /* ----------------------------------------------
+       GET COMPLETED STARS
+    ---------------------------------------------- */
+
+    let completedStars =
+        JSON.parse(
+            localStorage.getItem("completedStars")
+        ) || [];
+
+
+    /* ----------------------------------------------
+       SAVE THIS STAR
+    ---------------------------------------------- */
+
+    if (
+        !completedStars.includes(currentStar)
+    ) {
+
+        completedStars.push(currentStar);
+
+    }
+
+
+    localStorage.setItem(
+        "completedStars",
+        JSON.stringify(completedStars)
+    );
+
+
+    /* ----------------------------------------------
+       ALL 8 COMPLETE?
+    ---------------------------------------------- */
+
+    if (completedStars.length >= 8) {
+
+        window.location.href =
+            "page9.html";
+
+        return;
+
+    }
+
+
+    /* ----------------------------------------------
+       STAR ORDER
+    ---------------------------------------------- */
+
+    const stars = [
+
+        "star1",
+        "star2",
+        "star3",
+        "star4",
+        "star5",
+        "star6",
+        "star7",
+        "star8"
+
+    ];
+
+
+    /* ----------------------------------------------
+       CURRENT STAR POSITION
+    ---------------------------------------------- */
+
+    let currentIndex =
+        stars.indexOf(currentStar);
+
+
+    /* ----------------------------------------------
+       FIND NEXT UNFINISHED STAR
+    ---------------------------------------------- */
+
+    for (
+        let i = 1;
+        i <= stars.length;
+        i++
+    ) {
+
+        let nextIndex =
+            (currentIndex + i) %
+            stars.length;
+
+
+        let nextStar =
+            stars[nextIndex];
+
+
+        if (
+            !completedStars.includes(nextStar)
+        ) {
+
+            window.location.href =
+                nextStar + ".html";
+
+            return;
+
+        }
+
+    }
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

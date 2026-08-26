@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>A Little Gift</title>
+
+
+    <style>
+
+        /* ==================================================
+           BASIC RESET
+        ================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            overflow: hidden;
+
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #3b2825,
+                    #60423b,
+                    #7b5a50
+                );
+
+            color: #4b332e;
+
+        }
+
+
+        /* ==================================================
+           PAPER BACKGROUND
+        ================================================== */
+
+        .page {
+
+            position: relative;
+
+            width: 100%;
+            height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            overflow: hidden;
+
+        }
+
+
+        .paper {
+
+            position: absolute;
+
+            width: 90%;
+            height: 88%;
+
+            max-width: 1000px;
+
+            background:
+                #ead8ce;
+
+            border-radius: 8px;
+
+            box-shadow:
+
+                0 20px 60px
+                rgba(0,0,0,.35),
+
+                inset 0 0 50px
+                rgba(90,50,40,.08);
+
+            transform:
+                rotate(-0.5deg);
+
+        }
+
+
+        /* ==================================================
+           DECORATIVE PAPER LINES
+        ================================================== */
+
+        .paper::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 20px;
+
+            border:
+                1px solid
+                rgba(112,75,65,.25);
+
+            border-radius: 4px;
+
+            pointer-events: none;
+
+        }
+
+
+        /* ==================================================
+           SMALL DOODLES
+        ================================================== */
+
+        .doodle {
+
+            position: absolute;
+
+            color:
+                rgba(102,70,60,.45);
+
+            font-size: 22px;
+
+            z-index: 2;
+
+        }
+
+        .doodle.one {
+
+            top: 12%;
+
+            left: 8%;
+
+            transform:
+                rotate(-15deg);
+
+        }
+
+        .doodle.two {
+
+            bottom: 12%;
+
+            right: 8%;
+
+            transform:
+                rotate(12deg);
+
+        }
+
+        .doodle.three {
+
+            top: 15%;
+
+            right: 12%;
+
+            font-size: 16px;
+
+        }
+
+
+        /* ==================================================
+           CONTENT
+        ================================================== */
+
+        .content {
+
+            position: relative;
+
+            z-index: 5;
+
+            width: 90%;
+
+            max-width: 650px;
+
+            text-align: center;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+        }
+
+
+        .small-title {
+
+            font-family:
+                "Courier New",
+                monospace;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                4px;
+
+            font-size:
+                10px;
+
+            color:
+                #856056;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        h1 {
+
+            font-size:
+                clamp(32px, 6vw, 58px);
+
+            font-weight:
+                normal;
+
+            color:
+                #4a302c;
+
+            margin-bottom:
+                12px;
+
+        }
+
+
+        .subtitle {
+
+            font-size:
+                16px;
+
+            color:
+                #79584f;
+
+            font-style:
+                italic;
+
+            margin-bottom:
+                35px;
+
+        }
+
+
+        /* ==================================================
+           GIFT BOX
+        ================================================== */
+
+        .gift-wrapper {
+
+            position: relative;
+
+            width: 190px;
+
+            height: 170px;
+
+            cursor: pointer;
+
+            margin-bottom:
+                20px;
+
+        }
+
+
+        /* BOX BODY */
+
+        .gift-box {
+
+            position: absolute;
+
+            left: 25px;
+
+            bottom: 0;
+
+            width: 140px;
+
+            height: 105px;
+
+            background:
+                #9a6258;
+
+            border-radius:
+                3px;
+
+            box-shadow:
+
+                0 15px 20px
+                rgba(65,35,30,.25);
+
+            transition:
+                transform .5s ease;
+
+        }
+
+
+        /* BOX LID */
+
+        .gift-lid {
+
+            position: absolute;
+
+            left: 15px;
+
+            top: 40px;
+
+            width: 160px;
+
+            height: 35px;
+
+            background:
+                #b8796d;
+
+            border-radius:
+                4px;
+
+            z-index: 4;
+
+            transition:
+                transform .7s ease;
+
+        }
+
+
+        /* RIBBON VERTICAL */
+
+        .gift-box::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 57px;
+
+            top: 0;
+
+            width: 25px;
+
+            height: 100%;
+
+            background:
+                #e5b6ac;
+
+        }
+
+
+        /* RIBBON ON LID */
+
+        .gift-lid::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 67px;
+
+            top: 0;
+
+            width: 25px;
+
+            height: 100%;
+
+            background:
+                #e5b6ac;
+
+        }
+
+
+        /* BOW */
+
+        .bow {
+
+            position: absolute;
+
+            top: 20px;
+
+            left: 72px;
+
+            width: 45px;
+
+            height: 35px;
+
+            z-index: 6;
+
+        }
+
+
+        .bow::before,
+        .bow::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 28px;
+
+            height: 24px;
+
+            border:
+                4px solid
+                #e5b6ac;
+
+            border-radius:
+                50%;
+
+        }
+
+
+        .bow::before {
+
+            left: -3px;
+
+            transform:
+                rotate(-25deg);
+
+        }
+
+
+        .bow::after {
+
+            right: -3px;
+
+            transform:
+                rotate(25deg);
+
+        }
+
+
+        /* ==================================================
+           HOVER
+        ================================================== */
+
+        .gift-wrapper:hover
+        .gift-box {
+
+            transform:
+                translateY(-5px);
+
+        }
+
+
+        .gift-wrapper:hover
+        .gift-lid {
+
+            transform:
+                translateY(-8px);
+
+        }
+
+
+        /* ==================================================
+           CLICK TEXT
+        ================================================== */
+
+        .click-text {
+
+            font-family:
+                "Courier New",
+                monospace;
+
+            font-size:
+                10px;
+
+            letter-spacing:
+                3px;
+
+            text-transform:
+                uppercase;
+
+            color:
+                #856056;
+
+            animation:
+                gentlePulse 2s infinite;
+
+        }
+
+
+        @keyframes gentlePulse {
+
+            0%,
+            100% {
+                opacity: .55;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+        }
+
+
+        /* ==================================================
+           CONFETTI
+        ================================================== */
+
+        .confetti {
+
+            position: fixed;
+
+            width: 8px;
+
+            height: 14px;
+
+            top: 55%;
+
+            left: 50%;
+
+            opacity: 0;
+
+            z-index: 100;
+
+            pointer-events: none;
+
+        }
+
+
+        .confetti.fly {
+
+            animation:
+                confettiFly 1.2s
+                ease-out forwards;
+
+        }
+
+
+        @keyframes confettiFly {
+
+            0% {
+
+                transform:
+                    translate(0,0)
+                    rotate(0deg);
+
+                opacity: 1;
+
+            }
+
+            100% {
+
+                transform:
+                    translate(
+                        var(--x),
+                        var(--y)
+                    )
+                    rotate(
+                        var(--r)
+                    );
+
+                opacity: 0;
+
+            }
+
+        }
+
+
+        /* ==================================================
+           PHOTO POPUP
+        ================================================== */
+
+        .photo-card {
+
+            position: fixed;
+
+            inset: 0;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 25px;
+
+            background:
+                rgba(42,27,25,.78);
+
+            backdrop-filter:
+                blur(7px);
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            transition:
+                opacity .6s ease;
+
+            z-index: 50;
+
+        }
+
+
+        .photo-card.show {
+
+            opacity: 1;
+
+            pointer-events: auto;
+
+        }
+
+
+        .photo-inner {
+
+            width: min(90vw, 470px);
+
+            background:
+                #f0dfd6;
+
+            padding:
+                18px 18px 25px;
+
+            box-shadow:
+                0 25px 60px
+                rgba(0,0,0,.45);
+
+            transform:
+                rotate(-2deg)
+                scale(.85);
+
+            transition:
+                transform .7s
+                cubic-bezier(.2,.8,.2,1);
+
+        }
+
+
+        .photo-card.show
+        .photo-inner {
+
+            transform:
+                rotate(-2deg)
+                scale(1);
+
+        }
+
+
+        /* ==================================================
+           PHOTO
+        ================================================== */
+
+        #photo1 {
+
+            display: block;
+
+            width: 100%;
+
+            max-height: 55vh;
+
+            object-fit: contain;
+
+            background:
+                #d6c0b7;
+
+        }
+
+
+        /* ==================================================
+           PHOTO CAPTION
+        ================================================== */
+
+        .caption {
+
+            text-align: center;
+
+            margin-top:
+                18px;
+
+        }
+
+
+        .caption h2 {
+
+            font-size:
+                23px;
+
+            font-weight:
+                normal;
+
+            color:
+                #4d322d;
+
+            margin-bottom:
+                9px;
+
+        }
+
+
+        .caption p {
+
+            font-size:
+                15px;
+
+            line-height:
+                1.6;
+
+            color:
+                #75564e;
+
+        }
+
+
+        .caption .tiny {
+
+            margin-top:
+                10px;
+
+            font-family:
+                "Courier New",
+                monospace;
+
+            font-size:
+                9px;
+
+            letter-spacing:
+                2px;
+
+            color:
+                #96756b;
+
+        }
+
+
+        /* ==================================================
+           CONTINUE BUTTON
+        ================================================== */
+
+        .continue {
+
+            display:
+                inline-block;
+
+            margin-top:
+                22px;
+
+            padding:
+                12px 24px;
+
+            border:
+                1px solid
+                #89675d;
+
+            color:
+                #694a43;
+
+            text-decoration:
+                none;
+
+            font-family:
+                "Courier New",
+                monospace;
+
+            font-size:
+                10px;
+
+            letter-spacing:
+                3px;
+
+            transition:
+                .3s ease;
+
+        }
+
+
+        .continue:hover {
+
+            background:
+                #694a43;
+
+            color:
+                #f3e2da;
+
+        }
+
+
+        /* ==================================================
+           MOBILE
+        ================================================== */
+
+        @media (max-width: 600px) {
+
+            .paper {
+
+                width: 94%;
+
+                height: 92%;
+
+            }
+
+            .gift-wrapper {
+
+                transform:
+                    scale(.85);
+
+            }
+
+            .photo-inner {
+
+                padding:
+                    12px 12px 20px;
+
+            }
+
+            .caption h2 {
+
+                font-size:
+                    20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+    <div class="paper"></div>
+
+
+    <!-- LITTLE DECORATIONS -->
+
+    <div class="doodle one">✦</div>
+
+    <div class="doodle two">♡</div>
+
+    <div class="doodle three">✧</div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="content">
+
+        <div class="small-title">
+            a little something for you
+        </div>
+
+
+        <h1>
+            One More Thing...
+        </h1>
+
+
+        <p class="subtitle">
+            You didn't really think I would let you
+            leave without a tiny surprise, did you?
+        </p>
+
+
+        <!-- GIFT BOX -->
+
+        <div
+            class="gift-wrapper"
+            id="giftBox"
+        >
+
+            <div class="gift-lid"></div>
+
+            <div class="bow"></div>
+
+            <div class="gift-box"></div>
+
+        </div>
+
+
+        <div class="click-text">
+            click the little gift
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     PHOTO POPUP
+================================================== -->
+
+<div
+    class="photo-card"
+    id="photoCard"
+>
+
+    <div class="photo-inner">
+
+
+        <!-- YOUR PHOTO -->
+
+        <img
+            id="photo1"
+            src="photo1.jpg"
+            alt="A funny memory"
+        >
+
+
+        <div class="caption">
+
+            <h2>
+                Ma'am, you're still my favorite teacher...
+            </h2>
+
+
+            <p>
+                Even with a beard. 😂
+                <br>
+                And honestly...
+                you look pretty handsome in that.
+            </p>
+
+
+            <div class="tiny">
+                SOME MEMORIES ARE TOO GOOD NOT TO KEEP
+            </div>
+
+
+            <a
+                href="thankyou.html"
+                class="continue"
+            >
+                CONTINUE →
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+    /* ==================================================
+       GET ELEMENTS
+    ================================================== */
+
+    const gift =
+        document.getElementById("giftBox");
+
+    const photoCard =
+        document.getElementById("photoCard");
+
+
+    /* ==================================================
+       CREATE CONFETTI
+    ================================================== */
+
+    function createConfetti() {
+
+        for (
+            let i = 0;
+            i < 70;
+            i++
+        ) {
+
+            const piece =
+                document.createElement("div");
+
+            piece.classList.add(
+                "confetti"
+            );
+
+
+            /* random direction */
+
+            const x =
+                (Math.random() - .5)
+                * 700;
+
+            const y =
+                -Math.random()
+                * 550
+                - 100;
+
+            const rotation =
+                Math.random()
+                * 720
+                - 360;
+
+
+            piece.style.setProperty(
+                "--x",
+                x + "px"
+            );
+
+            piece.style.setProperty(
+                "--y",
+                y + "px"
+            );
+
+            piece.style.setProperty(
+                "--r",
+                rotation + "deg"
+            );
+
+
+            /* random muted colors */
+
+            const colors = [
+                "#c98f83",
+                "#e4b4a9",
+                "#9b6f65",
+                "#d7b49f",
+                "#b98a7c"
+            ];
+
+            piece.style.background =
+                colors[
+                    Math.floor(
+                        Math.random()
+                        * colors.length
+                    )
+                ];
+
+
+            piece.style.left =
+                "50%";
+
+            piece.style.top =
+                "55%";
+
+
+            piece.style.animationDelay =
+                Math.random()
+                * .25
+                + "s";
+
+
+            document.body.appendChild(
+                piece
+            );
+
+
+            piece.classList.add(
+                "fly"
+            );
+
+
+            setTimeout(
+                () => {
+                    piece.remove();
+                },
+                1600
+            );
+
+        }
+
+    }
+
+
+    /* ==================================================
+       OPEN GIFT
+    ================================================== */
+
+    gift.addEventListener(
+        "click",
+        function () {
+
+            createConfetti();
+
+            setTimeout(
+                function () {
+
+                    photoCard.classList.add(
+                        "show"
+                    );
+
+                },
+                450
+            );
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

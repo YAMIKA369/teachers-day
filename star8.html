@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Constant — The Thread Running Through Every Chapter</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+
+    background: #050505;
+
+    color: #e8e2d8;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =====================================================
+   ATMOSPHERE
+===================================================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            circle at 18% 25%,
+            rgba(255,255,255,.035),
+            transparent 27%
+        ),
+
+        radial-gradient(
+            circle at 82% 70%,
+            rgba(177,151,103,.045),
+            transparent 30%
+        );
+
+}
+
+
+/* =====================================================
+   TINY STARS
+===================================================== */
+
+.dust {
+
+    position: fixed;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: #d9d1c5;
+
+    opacity: .20;
+
+    pointer-events: none;
+
+    animation:
+        floatDust 9s infinite ease-in-out;
+
+}
+
+.d1 {
+    left: 7%;
+    top: 18%;
+}
+
+.d2 {
+    left: 17%;
+    top: 72%;
+    animation-delay: 2s;
+}
+
+.d3 {
+    left: 31%;
+    top: 11%;
+    animation-delay: 4s;
+}
+
+.d4 {
+    left: 64%;
+    top: 21%;
+    animation-delay: 1s;
+}
+
+.d5 {
+    left: 88%;
+    top: 60%;
+    animation-delay: 3s;
+}
+
+.d6 {
+    left: 76%;
+    top: 87%;
+    animation-delay: 5s;
+}
+
+.d7 {
+    left: 45%;
+    top: 84%;
+    animation-delay: 6s;
+}
+
+.d8 {
+    left: 94%;
+    top: 31%;
+    animation-delay: 7s;
+}
+
+.d9 {
+    left: 53%;
+    top: 38%;
+    animation-delay: 2.5s;
+}
+
+
+@keyframes floatDust {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        opacity: .10;
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-14px)
+            scale(1.35);
+
+        opacity: .38;
+
+    }
+
+}
+
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    padding:
+        75px
+        8%
+        100px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.eyebrow {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .42em;
+
+    text-transform: uppercase;
+
+    color: #a89675;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease forwards;
+
+}
+
+
+.number {
+
+    margin-top: 16px;
+
+    font-size: 11px;
+
+    letter-spacing: .3em;
+
+    color: #68625a;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease .2s forwards;
+
+}
+
+
+.title {
+
+    margin-top: 27px;
+
+    text-align: center;
+
+    font-size:
+        clamp(40px, 7vw, 76px);
+
+    font-weight: normal;
+
+    line-height: .95;
+
+    letter-spacing: -.025em;
+
+    color: #eee9e0;
+
+    opacity: 0;
+
+    animation:
+        titleReveal 1.5s ease .35s forwards;
+
+}
+
+
+.subtitle {
+
+    margin-top: 21px;
+
+    text-align: center;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .3em;
+
+    text-transform: uppercase;
+
+    color: #8d806a;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease .8s forwards;
+
+}
+
+
+/* =====================================================
+   CONSTELLATION SYMBOL
+===================================================== */
+
+.constellation {
+
+    position: relative;
+
+    width: 180px;
+
+    height: 125px;
+
+    margin-top: 52px;
+
+    opacity: 0;
+
+    animation:
+        symbolAppear 1.6s ease 1s forwards;
+
+}
+
+
+/* stars */
+
+.star {
+
+    position: absolute;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #d6c39a;
+
+    box-shadow:
+        0 0 9px
+        rgba(214,195,154,.65);
+
+    animation:
+        starPulse 3s infinite ease-in-out;
+
+}
+
+
+/* individual positions */
+
+.s1 {
+    left: 12%;
+    top: 66%;
+}
+
+.s2 {
+    left: 29%;
+    top: 42%;
+    animation-delay: .4s;
+}
+
+.s3 {
+    left: 48%;
+    top: 59%;
+    animation-delay: .8s;
+}
+
+.s4 {
+    left: 68%;
+    top: 28%;
+    animation-delay: 1.2s;
+}
+
+.s5 {
+    left: 86%;
+    top: 49%;
+    animation-delay: 1.6s;
+}
+
+
+/* connecting thread */
+
+.line {
+
+    position: absolute;
+
+    height: 1px;
+
+    background:
+        rgba(190,174,142,.38);
+
+    transform-origin: left center;
+
+}
+
+
+/* line 1 */
+
+.l1 {
+
+    width: 38px;
+
+    left: 15%;
+    top: 64%;
+
+    transform:
+        rotate(-27deg);
+
+}
+
+
+/* line 2 */
+
+.l2 {
+
+    width: 42px;
+
+    left: 32%;
+    top: 43%;
+
+    transform:
+        rotate(25deg);
+
+}
+
+
+/* line 3 */
+
+.l3 {
+
+    width: 43px;
+
+    left: 51%;
+    top: 58%;
+
+    transform:
+        rotate(-34deg);
+
+}
+
+
+/* line 4 */
+
+.l4 {
+
+    width: 39px;
+
+    left: 70%;
+    top: 30%;
+
+    transform:
+        rotate(25deg);
+
+}
+
+
+/* tiny central glow */
+
+.core {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: #f1e5c8;
+
+    transform:
+        translate(-50%, -50%);
+
+    box-shadow:
+        0 0 16px
+        rgba(241,229,200,.8);
+
+}
+
+
+@keyframes starPulse {
+
+    0%,
+    100% {
+
+        opacity: .45;
+
+        transform: scale(.85);
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform: scale(1.35);
+
+    }
+
+}
+
+
+@keyframes symbolAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px)
+            scale(.9);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+/* =====================================================
+   STORY
+===================================================== */
+
+.story-wrap {
+
+    width: min(780px, 100%);
+
+    margin-top: 50px;
+
+    opacity: 0;
+
+    animation:
+        storyReveal 1.5s ease 1.2s forwards;
+
+}
+
+
+.story {
+
+    position: relative;
+
+    padding-left: 42px;
+
+    border-left:
+        1px solid
+        rgba(168,150,117,.35);
+
+}
+
+
+.story::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -4px;
+
+    top: 13px;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #b5a37e;
+
+    box-shadow:
+        0 0 10px
+        rgba(181,163,126,.65);
+
+}
+
+
+.story p {
+
+    font-size:
+        clamp(15px, 2vw, 17px);
+
+    line-height: 2.05;
+
+    color: #bdb6ab;
+
+    margin-bottom: 27px;
+
+}
+
+
+.story p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.highlight {
+
+    color: #e8dfd1;
+
+}
+
+
+.emphasis {
+
+    color: #c4ad82;
+
+    font-style: italic;
+
+}
+
+
+/* =====================================================
+   FINAL QUOTE
+===================================================== */
+
+.final-quote {
+
+    width: min(700px, 100%);
+
+    margin-top: 60px;
+
+    padding:
+        35px
+        30px;
+
+    text-align: center;
+
+    border-top:
+        1px solid
+        rgba(168,150,117,.20);
+
+    border-bottom:
+        1px solid
+        rgba(168,150,117,.20);
+
+}
+
+
+.final-quote p {
+
+    font-size:
+        clamp(21px, 3.5vw, 30px);
+
+    line-height: 1.6;
+
+    font-style: italic;
+
+    color: #e2d9ca;
+
+}
+
+
+.final-quote span {
+
+    display: block;
+
+    margin-top: 18px;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 9px;
+
+    letter-spacing: .35em;
+
+    text-transform: uppercase;
+
+    color: #a89675;
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.nav {
+
+    width: min(780px, 100%);
+
+    margin-top: 65px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease 2.5s forwards;
+
+}
+
+
+.nav a {
+
+    text-decoration: none;
+
+    color: #777066;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .22em;
+
+    text-transform: uppercase;
+
+    padding: 12px 8px;
+
+    transition:
+        color .3s ease,
+        letter-spacing .3s ease;
+
+}
+
+
+.nav a:hover {
+
+    color: #ded6ca;
+
+    letter-spacing: .28em;
+
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(18px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes titleReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes storyReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .page {
+
+        padding:
+            60px
+            6%
+            80px;
+
+    }
+
+    .story {
+
+        padding-left: 25px;
+
+    }
+
+    .final-quote {
+
+        padding:
+            30px
+            15px;
+
+    }
+
+    .nav a {
+
+        font-size: 8px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     ATMOSPHERE
+===================================================== -->
+
+<div class="dust d1"></div>
+<div class="dust d2"></div>
+<div class="dust d3"></div>
+<div class="dust d4"></div>
+<div class="dust d5"></div>
+<div class="dust d6"></div>
+<div class="dust d7"></div>
+<div class="dust d8"></div>
+<div class="dust d9"></div>
+
+
+<main class="page">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================= -->
+
+    <div class="eyebrow">
+        The Constellation · VIII
+    </div>
+
+
+    <div class="number">
+        08 / 08
+    </div>
+
+
+    <h1 class="title">
+        The Constant
+    </h1>
+
+
+    <div class="subtitle">
+        The Thread Running Through Every Chapter
+    </div>
+
+
+    <!-- =================================================
+         CONSTELLATION SYMBOL
+    ================================================= -->
+
+    <div class="constellation">
+
+        <div class="star s1"></div>
+        <div class="star s2"></div>
+        <div class="star s3"></div>
+        <div class="star s4"></div>
+        <div class="star s5"></div>
+
+        <div class="line l1"></div>
+        <div class="line l2"></div>
+        <div class="line l3"></div>
+        <div class="line l4"></div>
+
+        <div class="core"></div>
+
+    </div>
+
+
+    <!-- =================================================
+         STORY
+    ================================================= -->
+
+    <div class="story-wrap">
+
+        <article class="story">
+
+
+            <p>
+
+                Eight stars.
+
+                Eight little pieces of a story
+                that could never really fit into
+                eight stars.
+
+            </p>
+
+
+            <p>
+
+                Because every time I try to think
+                of what you mean to me, I find
+                another memory waiting behind it.
+
+            </p>
+
+
+            <p>
+
+                The first time you gave me a
+                microphone.
+
+                The time you stood beside me
+                when standing alone felt impossible.
+
+                The days you reminded me to begin
+                again.
+
+                The moments you helped me find
+                my direction.
+
+                The countless little things I told
+                you simply because I knew you
+                would listen.
+
+                The doors you never made me
+                afraid to walk through.
+
+            </p>
+
+
+            <p>
+
+                They all look like different
+                memories.
+
+            </p>
+
+
+            <p>
+
+                But when I place them beside
+                each other, I see the same thing
+                running quietly through all of
+                them.
+
+            </p>
+
+
+            <p>
+
+                <span class="highlight">
+                    You.
+                </span>
+
+            </p>
+
+
+            <p>
+
+                You were there in moments when
+                I needed courage.
+
+                You were there when I needed
+                someone to believe me.
+
+                You were there when I needed
+                direction.
+
+                And you were there in moments
+                that didn't need fixing at all —
+                moments I simply wanted to share.
+
+            </p>
+
+
+            <p>
+
+                Maybe that is what makes some
+                people impossible to describe.
+
+                They don't belong to one chapter.
+
+            </p>
+
+
+            <p>
+
+                They quietly become part of
+                the whole book.
+
+            </p>
+
+
+            <p>
+
+                And when I look back at the
+                person I was before I found my
+                voice, and the person I am now,
+
+                I can see how many pages carry
+                traces of your handwriting.
+
+            </p>
+
+
+            <p>
+
+                Not because you wrote my story
+                for me.
+
+            </p>
+
+
+            <p>
+
+                But because you taught me that
+                <span class="emphasis">
+                    I could hold the pen myself.
+                </span>
+
+            </p>
+
+
+            <p>
+
+                And maybe that is the greatest
+                thing a teacher can ever give
+                someone.
+
+            </p>
+
+
+        </article>
+
+
+        <!-- =============================================
+             FINAL QUOTE
+        ============================================= -->
+
+        <div class="final-quote">
+
+            <p>
+
+                “Some people are chapters.
+                Some are turning points.
+                And some become the quiet thread
+                running through every page.”
+
+            </p>
+
+            <span>
+                This one is for you.
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =================================================
+         NAVIGATION
+    ================================================= -->
+
+    <nav class="nav">
+
+
+        <a href="index.html">
+            ← Constellation
+        </a>
+
+
+        <a href="#"
+           onclick="completeStar('star8'); return false;">
+
+            Complete The Constellation →
+
+        </a>
+
+
+    </nav>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     COMPLETION SYSTEM
+===================================================== -->
+
+<script>
+
+
+function completeStar(currentStar) {
+
+
+    /* ----------------------------------------------
+       GET COMPLETED STARS
+    ---------------------------------------------- */
+
+    let completedStars =
+        JSON.parse(
+            localStorage.getItem("completedStars")
+        ) || [];
+
+
+    /* ----------------------------------------------
+       SAVE CURRENT STAR
+    ---------------------------------------------- */
+
+    if (
+        !completedStars.includes(currentStar)
+    ) {
+
+        completedStars.push(currentStar);
+
+    }
+
+
+    localStorage.setItem(
+        "completedStars",
+        JSON.stringify(completedStars)
+    );
+
+
+    /* ----------------------------------------------
+       ALL 8 STARS COMPLETE
+    ---------------------------------------------- */
+
+    if (completedStars.length >= 8) {
+
+        window.location.href =
+            "page9.html";
+
+        return;
+
+    }
+
+
+    /* ----------------------------------------------
+       STAR ORDER
+    ================================================= */
+
+    const stars = [
+
+        "star1",
+        "star2",
+        "star3",
+        "star4",
+        "star5",
+        "star6",
+        "star7",
+        "star8"
+
+    ];
+
+
+    /* ----------------------------------------------
+       CURRENT POSITION
+    ---------------------------------------------- */
+
+    let currentIndex =
+        stars.indexOf(currentStar);
+
+
+    /* ----------------------------------------------
+       FIND NEXT UNFINISHED STAR
+    ---------------------------------------------- */
+
+    for (
+        let i = 1;
+        i <= stars.length;
+        i++
+    ) {
+
+        let nextIndex =
+            (currentIndex + i) %
+            stars.length;
+
+
+        let nextStar =
+            stars[nextIndex];
+
+
+        if (
+            !completedStars.includes(nextStar)
+        ) {
+
+            window.location.href =
+                nextStar + ".html";
+
+            return;
+
+        }
+
+    }
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

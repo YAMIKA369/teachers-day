@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Compass — For the Roads I Couldn't Read Alone</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+
+    background: #050505;
+
+    color: #e8e2d8;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =====================================================
+   ATMOSPHERE
+===================================================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            circle at 18% 22%,
+            rgba(255,255,255,.035),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 82% 78%,
+            rgba(177,151,103,.045),
+            transparent 30%
+        );
+
+}
+
+
+/* =====================================================
+   FLOATING DUST
+===================================================== */
+
+.dust {
+
+    position: fixed;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: #d9d1c5;
+
+    opacity: .20;
+
+    pointer-events: none;
+
+    animation:
+        floatDust 9s infinite ease-in-out;
+
+}
+
+.d1 {
+    left: 9%;
+    top: 17%;
+}
+
+.d2 {
+    left: 19%;
+    top: 72%;
+    animation-delay: 2s;
+}
+
+.d3 {
+    left: 34%;
+    top: 13%;
+    animation-delay: 4s;
+}
+
+.d4 {
+    left: 67%;
+    top: 24%;
+    animation-delay: 1s;
+}
+
+.d5 {
+    left: 88%;
+    top: 61%;
+    animation-delay: 3s;
+}
+
+.d6 {
+    left: 74%;
+    top: 88%;
+    animation-delay: 5s;
+}
+
+.d7 {
+    left: 45%;
+    top: 83%;
+    animation-delay: 6s;
+}
+
+.d8 {
+    left: 94%;
+    top: 31%;
+    animation-delay: 7s;
+}
+
+
+@keyframes floatDust {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        opacity: .10;
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-14px)
+            scale(1.35);
+
+        opacity: .38;
+
+    }
+
+}
+
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    padding:
+        75px
+        8%
+        100px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.eyebrow {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .42em;
+
+    text-transform: uppercase;
+
+    color: #a89675;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease forwards;
+
+}
+
+
+.number {
+
+    margin-top: 16px;
+
+    font-size: 11px;
+
+    letter-spacing: .3em;
+
+    color: #68625a;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease .2s forwards;
+
+}
+
+
+.title {
+
+    margin-top: 27px;
+
+    text-align: center;
+
+    font-size:
+        clamp(40px, 7vw, 76px);
+
+    font-weight: normal;
+
+    line-height: .95;
+
+    letter-spacing: -.025em;
+
+    color: #eee9e0;
+
+    opacity: 0;
+
+    animation:
+        titleReveal 1.5s ease .35s forwards;
+
+}
+
+
+.subtitle {
+
+    margin-top: 21px;
+
+    text-align: center;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .3em;
+
+    text-transform: uppercase;
+
+    color: #8d806a;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease .8s forwards;
+
+}
+
+
+/* =====================================================
+   COMPASS
+===================================================== */
+
+.compass {
+
+    position: relative;
+
+    margin-top: 45px;
+
+    width: 100px;
+    height: 100px;
+
+    border:
+        1px solid
+        rgba(168,150,117,.45);
+
+    border-radius: 50%;
+
+    opacity: 0;
+
+    animation:
+        compassAppear 1.5s ease 1s forwards;
+
+}
+
+
+/* inner circle */
+
+.compass::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 10px;
+
+    border:
+        1px solid
+        rgba(168,150,117,.20);
+
+    border-radius: 50%;
+
+}
+
+
+/* compass needle */
+
+.needle {
+
+    position: absolute;
+
+    width: 1px;
+
+    height: 62px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(38deg);
+
+    background:
+        linear-gradient(
+            to bottom,
+            #c8b58c 0%,
+            #c8b58c 50%,
+            #4f4b45 50%,
+            #4f4b45 100%
+        );
+
+    transform-origin: center;
+
+}
+
+
+/* central point */
+
+.compass-center {
+
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: #c7b487;
+
+    box-shadow:
+        0 0 10px
+        rgba(199,180,135,.75),
+        0 0 25px
+        rgba(199,180,135,.30);
+
+}
+
+
+/* compass directions */
+
+.direction {
+
+    position: absolute;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 8px;
+
+    color: #817563;
+
+    letter-spacing: .15em;
+
+}
+
+
+.north {
+
+    top: -22px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+}
+
+
+.south {
+
+    bottom: -22px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+}
+
+
+.west {
+
+    left: -25px;
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+}
+
+
+.east {
+
+    right: -25px;
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+}
+
+
+@keyframes compassAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(.65)
+            rotate(-25deg);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1)
+            rotate(0deg);
+
+    }
+
+}
+
+
+/* =====================================================
+   STORY
+===================================================== */
+
+.story-wrap {
+
+    width: min(780px, 100%);
+
+    margin-top: 58px;
+
+    opacity: 0;
+
+    animation:
+        storyReveal 1.4s ease 1.2s forwards;
+
+}
+
+
+.story {
+
+    position: relative;
+
+    padding-left: 42px;
+
+    border-left:
+        1px solid
+        rgba(168,150,117,.35);
+
+}
+
+
+.story::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -4px;
+
+    top: 13px;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #b5a37e;
+
+    box-shadow:
+        0 0 10px
+        rgba(181,163,126,.65);
+
+}
+
+
+.story p {
+
+    font-size:
+        clamp(15px, 2vw, 17px);
+
+    line-height: 2.05;
+
+    color: #bdb6ab;
+
+    margin-bottom: 27px;
+
+}
+
+
+.story p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.highlight {
+
+    color: #e8dfd1;
+
+}
+
+
+.emphasis {
+
+    color: #c4ad82;
+
+    font-style: italic;
+
+}
+
+
+/* =====================================================
+   COMPASS NOTE
+===================================================== */
+
+.note {
+
+    margin-top: 55px;
+
+    padding: 30px 34px;
+
+    border:
+        1px solid
+        rgba(168,150,117,.20);
+
+    background:
+        rgba(255,255,255,.015);
+
+    text-align: center;
+
+}
+
+
+.note-label {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 8px;
+
+    letter-spacing: .34em;
+
+    color: #776c5c;
+
+    margin-bottom: 15px;
+
+}
+
+
+.note p {
+
+    margin: 0;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    color: #ddd4c7;
+
+    font-style: italic;
+
+}
+
+
+/* =====================================================
+   CLOSING
+===================================================== */
+
+.final-line {
+
+    max-width: 650px;
+
+    margin-top: 52px;
+
+    text-align: center;
+
+    font-size:
+        clamp(19px, 3vw, 27px);
+
+    line-height: 1.7;
+
+    font-style: italic;
+
+    color: #ded6ca;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.4s ease 2.2s forwards;
+
+}
+
+
+.final-line span {
+
+    color: #bba47a;
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.nav {
+
+    width: min(780px, 100%);
+
+    margin-top: 65px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease 2.5s forwards;
+
+}
+
+
+.nav a {
+
+    text-decoration: none;
+
+    color: #777066;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .22em;
+
+    text-transform: uppercase;
+
+    padding: 12px 8px;
+
+    transition:
+        color .3s ease,
+        letter-spacing .3s ease;
+
+}
+
+
+.nav a:hover {
+
+    color: #ded6ca;
+
+    letter-spacing: .28em;
+
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(18px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes titleReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes storyReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .page {
+
+        padding:
+            60px
+            6%
+            80px;
+
+    }
+
+    .story {
+
+        padding-left: 25px;
+
+    }
+
+    .note {
+
+        padding:
+            24px 20px;
+
+    }
+
+    .note p {
+
+        font-size: 16px;
+
+    }
+
+    .nav a {
+
+        font-size: 8px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     ATMOSPHERE
+===================================================== -->
+
+<div class="dust d1"></div>
+<div class="dust d2"></div>
+<div class="dust d3"></div>
+<div class="dust d4"></div>
+<div class="dust d5"></div>
+<div class="dust d6"></div>
+<div class="dust d7"></div>
+<div class="dust d8"></div>
+
+
+<main class="page">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================= -->
+
+    <div class="eyebrow">
+        The Constellation · VI
+    </div>
+
+
+    <div class="number">
+        06 / 08
+    </div>
+
+
+    <h1 class="title">
+        The Compass
+    </h1>
+
+
+    <div class="subtitle">
+        For The Roads I Couldn't Read Alone
+    </div>
+
+
+    <!-- =================================================
+         COMPASS
+    ================================================= -->
+
+    <div class="compass">
+
+        <div class="needle"></div>
+
+        <div class="compass-center"></div>
+
+        <div class="direction north">
+            N
+        </div>
+
+        <div class="direction south">
+            S
+        </div>
+
+        <div class="direction west">
+            W
+        </div>
+
+        <div class="direction east">
+            E
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         STORY
+    ================================================= -->
+
+    <div class="story-wrap">
+
+        <article class="story">
+
+
+            <p>
+
+                There have been so many moments when
+                I knew I had to keep moving,
+
+                but had absolutely no idea
+                which direction to take.
+
+            </p>
+
+
+            <p>
+
+                And whenever that happened,
+                somehow, I found myself looking
+                for you.
+
+            </p>
+
+
+            <p>
+
+                Not because you would make the
+                decision for me.
+
+            </p>
+
+
+            <p>
+
+                You never did.
+
+            </p>
+
+
+            <p>
+
+                Instead, you had this wonderful way
+                of making a complicated thing feel
+                possible to understand.
+
+            </p>
+
+
+            <p>
+
+                You would listen to what I was
+                thinking,
+
+                untangle the things I had tangled
+                together in my head,
+
+                and then help me look at the road
+                a little more clearly.
+
+            </p>
+
+
+            <p>
+
+                Sometimes your advice was about
+                studying.
+
+                Sometimes it was about school.
+
+                Sometimes it was simply about
+                something I didn't know how to handle.
+
+            </p>
+
+
+            <p>
+
+                But somehow, every conversation
+                left me with something I didn't have
+                when I walked in:
+
+                <span class="highlight">
+                    direction.
+                </span>
+
+            </p>
+
+
+            <p>
+
+                You taught me that being unsure
+                doesn't mean I am incapable.
+
+            </p>
+
+
+            <p>
+
+                That asking for help doesn't make
+                me weak.
+
+            </p>
+
+
+            <p>
+
+                And that sometimes, before taking
+                the next step, it is perfectly okay
+                to stop and figure out where
+                you actually want to go.
+
+            </p>
+
+
+            <p>
+
+                I think that is one of the greatest
+                things a teacher can give someone.
+
+            </p>
+
+
+            <p>
+
+                Not answers for every question.
+
+            </p>
+
+
+            <p>
+
+                But the confidence to find
+                the answers yourself.
+
+            </p>
+
+
+            <p>
+
+                You never held the map of my life
+                in your hands.
+
+            </p>
+
+
+            <p>
+
+                You simply taught me how to
+                <span class="emphasis">
+                    read my own compass.
+                </span>
+
+            </p>
+
+
+        </article>
+
+
+        <!-- =============================================
+             NOTE
+        ============================================= -->
+
+        <div class="note">
+
+            <div class="note-label">
+                NORTH
+            </div>
+
+            <p>
+
+                The best guides do not choose
+                your destination.
+
+                They teach you to trust yourself
+                on the way there.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =================================================
+         CLOSING
+    ================================================= -->
+
+    <div class="final-line">
+
+        Perhaps that is what you have been
+        all along —
+
+        <br>
+
+        <span>
+            not the road, but the direction
+        </span>
+
+        I learned to trust.
+
+    </div>
+
+
+    <!-- =================================================
+         NAVIGATION
+    ================================================= -->
+
+    <nav class="nav">
+
+
+        <a href="index.html">
+            ← Constellation
+        </a>
+
+
+        <a href="#"
+           onclick="completeStar('star6'); return false;">
+
+            Next Star →
+
+        </a>
+
+
+    </nav>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     COMPLETION SYSTEM
+===================================================== -->
+
+<script>
+
+
+function completeStar(currentStar) {
+
+
+    /* ----------------------------------------------
+       GET COMPLETED STARS
+    ---------------------------------------------- */
+
+    let completedStars =
+        JSON.parse(
+            localStorage.getItem("completedStars")
+        ) || [];
+
+
+    /* ----------------------------------------------
+       SAVE CURRENT STAR
+    ---------------------------------------------- */
+
+    if (
+        !completedStars.includes(currentStar)
+    ) {
+
+        completedStars.push(currentStar);
+
+    }
+
+
+    localStorage.setItem(
+        "completedStars",
+        JSON.stringify(completedStars)
+    );
+
+
+    /* ----------------------------------------------
+       ALL 8 STARS COMPLETE
+    ---------------------------------------------- */
+
+    if (completedStars.length >= 8) {
+
+        window.location.href =
+            "page9.html";
+
+        return;
+
+    }
+
+
+    /* ----------------------------------------------
+       STAR ORDER
+    ---------------------------------------------- */
+
+    const stars = [
+
+        "star1",
+        "star2",
+        "star3",
+        "star4",
+        "star5",
+        "star6",
+        "star7",
+        "star8"
+
+    ];
+
+
+    /* ----------------------------------------------
+       CURRENT POSITION
+    ---------------------------------------------- */
+
+    let currentIndex =
+        stars.indexOf(currentStar);
+
+
+    /* ----------------------------------------------
+       FIND NEXT UNFINISHED STAR
+    ---------------------------------------------- */
+
+    for (
+        let i = 1;
+        i <= stars.length;
+        i++
+    ) {
+
+        let nextIndex =
+            (currentIndex + i) %
+            stars.length;
+
+
+        let nextStar =
+            stars[nextIndex];
+
+
+        if (
+            !completedStars.includes(nextStar)
+        ) {
+
+            window.location.href =
+                nextStar + ".html";
+
+            return;
+
+        }
+
+    }
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

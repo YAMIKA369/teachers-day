@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Open Door — A Place Where I Never Had to Knock Twice</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+
+    background: #050505;
+
+    color: #e8e2d8;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =====================================================
+   ATMOSPHERE
+===================================================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            circle at 20% 25%,
+            rgba(255,255,255,.035),
+            transparent 26%
+        ),
+
+        radial-gradient(
+            circle at 80% 72%,
+            rgba(177,151,103,.045),
+            transparent 30%
+        );
+
+}
+
+
+/* =====================================================
+   FLOATING STARS
+===================================================== */
+
+.dust {
+
+    position: fixed;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: #d9d1c5;
+
+    opacity: .20;
+
+    pointer-events: none;
+
+    animation:
+        floatDust 9s infinite ease-in-out;
+
+}
+
+.d1 {
+    left: 8%;
+    top: 18%;
+}
+
+.d2 {
+    left: 18%;
+    top: 75%;
+    animation-delay: 2s;
+}
+
+.d3 {
+    left: 33%;
+    top: 12%;
+    animation-delay: 4s;
+}
+
+.d4 {
+    left: 65%;
+    top: 24%;
+    animation-delay: 1s;
+}
+
+.d5 {
+    left: 87%;
+    top: 61%;
+    animation-delay: 3s;
+}
+
+.d6 {
+    left: 74%;
+    top: 88%;
+    animation-delay: 5s;
+}
+
+.d7 {
+    left: 45%;
+    top: 83%;
+    animation-delay: 6s;
+}
+
+.d8 {
+    left: 93%;
+    top: 30%;
+    animation-delay: 7s;
+}
+
+
+@keyframes floatDust {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        opacity: .10;
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-14px)
+            scale(1.35);
+
+        opacity: .38;
+
+    }
+
+}
+
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    padding:
+        75px
+        8%
+        100px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.eyebrow {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .42em;
+
+    text-transform: uppercase;
+
+    color: #a89675;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease forwards;
+
+}
+
+
+.number {
+
+    margin-top: 16px;
+
+    font-size: 11px;
+
+    letter-spacing: .3em;
+
+    color: #68625a;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease .2s forwards;
+
+}
+
+
+.title {
+
+    margin-top: 27px;
+
+    text-align: center;
+
+    font-size:
+        clamp(40px, 7vw, 76px);
+
+    font-weight: normal;
+
+    line-height: .95;
+
+    letter-spacing: -.025em;
+
+    color: #eee9e0;
+
+    opacity: 0;
+
+    animation:
+        titleReveal 1.5s ease .35s forwards;
+
+}
+
+
+.subtitle {
+
+    margin-top: 21px;
+
+    text-align: center;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .3em;
+
+    text-transform: uppercase;
+
+    color: #8d806a;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease .8s forwards;
+
+}
+
+
+/* =====================================================
+   OPEN DOOR SYMBOL
+===================================================== */
+
+.door {
+
+    position: relative;
+
+    margin-top: 47px;
+
+    width: 82px;
+    height: 100px;
+
+    opacity: 0;
+
+    animation:
+        doorAppear 1.5s ease 1s forwards;
+
+}
+
+
+/* doorway frame */
+
+.door-frame {
+
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    width: 58px;
+    height: 88px;
+
+    transform:
+        translateX(-50%);
+
+    border:
+        1px solid
+        rgba(168,150,117,.48);
+
+    border-bottom: none;
+
+}
+
+
+/* light inside doorway */
+
+.door-light {
+
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    width: 37px;
+    height: 68px;
+
+    transform:
+        translateX(-50%);
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(196,174,130,.32),
+            rgba(196,174,130,.07)
+        );
+
+    clip-path:
+        polygon(
+            50% 0%,
+            100% 100%,
+            0% 100%
+        );
+
+    filter:
+        blur(.3px);
+
+}
+
+
+/* open door */
+
+.door-panel {
+
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    width: 29px;
+    height: 82px;
+
+    transform:
+        translateX(-48%)
+        skewY(-7deg);
+
+    border:
+        1px solid
+        rgba(168,150,117,.42);
+
+    background:
+        rgba(255,255,255,.012);
+
+}
+
+
+/* little light */
+
+.door-star {
+
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #d7c49c;
+
+    left: 50%;
+    top: 30px;
+
+    transform:
+        translateX(-50%);
+
+    box-shadow:
+        0 0 9px
+        rgba(215,196,156,.8);
+
+    animation:
+        doorGlow 2.8s infinite ease-in-out;
+
+}
+
+
+@keyframes doorAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px)
+            scale(.92);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes doorGlow {
+
+    0%,
+    100% {
+
+        opacity: .35;
+
+        box-shadow:
+            0 0 5px
+            rgba(215,196,156,.3);
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+        box-shadow:
+            0 0 13px
+            rgba(215,196,156,.9);
+
+    }
+
+}
+
+
+/* =====================================================
+   STORY
+===================================================== */
+
+.story-wrap {
+
+    width: min(780px, 100%);
+
+    margin-top: 58px;
+
+    opacity: 0;
+
+    animation:
+        storyReveal 1.4s ease 1.2s forwards;
+
+}
+
+
+.story {
+
+    position: relative;
+
+    padding-left: 42px;
+
+    border-left:
+        1px solid
+        rgba(168,150,117,.35);
+
+}
+
+
+.story::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -4px;
+
+    top: 13px;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #b5a37e;
+
+    box-shadow:
+        0 0 10px
+        rgba(181,163,126,.65);
+
+}
+
+
+.story p {
+
+    font-size:
+        clamp(15px, 2vw, 17px);
+
+    line-height: 2.05;
+
+    color: #bdb6ab;
+
+    margin-bottom: 27px;
+
+}
+
+
+.story p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.highlight {
+
+    color: #e8dfd1;
+
+}
+
+
+.emphasis {
+
+    color: #c4ad82;
+
+    font-style: italic;
+
+}
+
+
+/* =====================================================
+   NOTE
+===================================================== */
+
+.note {
+
+    margin-top: 55px;
+
+    padding: 30px 34px;
+
+    border:
+        1px solid
+        rgba(168,150,117,.20);
+
+    background:
+        rgba(255,255,255,.015);
+
+    text-align: center;
+
+}
+
+
+.note-label {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 8px;
+
+    letter-spacing: .34em;
+
+    color: #776c5c;
+
+    margin-bottom: 15px;
+
+}
+
+
+.note p {
+
+    margin: 0;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    color: #ddd4c7;
+
+    font-style: italic;
+
+}
+
+
+/* =====================================================
+   CLOSING
+===================================================== */
+
+.final-line {
+
+    max-width: 650px;
+
+    margin-top: 52px;
+
+    text-align: center;
+
+    font-size:
+        clamp(19px, 3vw, 27px);
+
+    line-height: 1.7;
+
+    font-style: italic;
+
+    color: #ded6ca;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.4s ease 2.2s forwards;
+
+}
+
+
+.final-line span {
+
+    color: #bba47a;
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.nav {
+
+    width: min(780px, 100%);
+
+    margin-top: 65px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease 2.5s forwards;
+
+}
+
+
+.nav a {
+
+    text-decoration: none;
+
+    color: #777066;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .22em;
+
+    text-transform: uppercase;
+
+    padding: 12px 8px;
+
+    transition:
+        color .3s ease,
+        letter-spacing .3s ease;
+
+}
+
+
+.nav a:hover {
+
+    color: #ded6ca;
+
+    letter-spacing: .28em;
+
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(18px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes titleReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes storyReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .page {
+
+        padding:
+            60px
+            6%
+            80px;
+
+    }
+
+    .story {
+
+        padding-left: 25px;
+
+    }
+
+    .note {
+
+        padding:
+            24px 20px;
+
+    }
+
+    .note p {
+
+        font-size: 16px;
+
+    }
+
+    .nav a {
+
+        font-size: 8px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     ATMOSPHERE
+===================================================== -->
+
+<div class="dust d1"></div>
+<div class="dust d2"></div>
+<div class="dust d3"></div>
+<div class="dust d4"></div>
+<div class="dust d5"></div>
+<div class="dust d6"></div>
+<div class="dust d7"></div>
+<div class="dust d8"></div>
+
+
+<main class="page">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================= -->
+
+    <div class="eyebrow">
+        The Constellation · VII
+    </div>
+
+
+    <div class="number">
+        07 / 08
+    </div>
+
+
+    <h1 class="title">
+        The Open Door
+    </h1>
+
+
+    <div class="subtitle">
+        A Place Where I Never Had To Knock Twice
+    </div>
+
+
+    <!-- =================================================
+         DOOR SYMBOL
+    ================================================= -->
+
+    <div class="door">
+
+        <div class="door-frame"></div>
+
+        <div class="door-light"></div>
+
+        <div class="door-panel"></div>
+
+        <div class="door-star"></div>
+
+    </div>
+
+
+    <!-- =================================================
+         STORY
+    ================================================= -->
+
+    <div class="story-wrap">
+
+        <article class="story">
+
+
+            <p>
+
+                There is something quietly special
+                about knowing that you can walk
+                through a door without wondering
+                whether you are welcome on the
+                other side.
+
+            </p>
+
+
+            <p>
+
+                That is what talking to you has
+                always felt like.
+
+            </p>
+
+
+            <p>
+
+                I never had to have the perfect
+                reason.
+
+            </p>
+
+
+            <p>
+
+                Sometimes I came to you with
+                something important.
+
+                Sometimes with something completely
+                random.
+
+                Sometimes with a question.
+
+                Sometimes with a problem I couldn't
+                even explain properly.
+
+            </p>
+
+
+            <p>
+
+                And sometimes, I simply wanted to
+                tell you something.
+
+            </p>
+
+
+            <p>
+
+                Somehow, you never made those
+                little things feel little.
+
+            </p>
+
+
+            <p>
+
+                You listened to the stories behind
+                the questions.
+
+                You noticed the things behind
+                the words.
+
+            </p>
+
+
+            <p>
+
+                And that made something very rare
+                possible:
+
+                <span class="highlight">
+                    I could be completely honest.
+                </span>
+
+            </p>
+
+
+            <p>
+
+                I could tell you when I was
+                confused.
+
+                I could tell you when I was
+                disappointed.
+
+                I could tell you when I was proud
+                of myself.
+
+                I could even tell you the things
+                I was scared you might judge me for.
+
+            </p>
+
+
+            <p>
+
+                And somehow, you always made
+                room for the person behind
+                whatever I was saying.
+
+            </p>
+
+
+            <p>
+
+                Maybe that is why your office
+                never felt like just a teacher's
+                office to me.
+
+            </p>
+
+
+            <p>
+
+                It felt like a door that was
+                already open.
+
+            </p>
+
+
+            <p>
+
+                A place where I could arrive
+                exactly as I was,
+
+                without first having to become
+                someone easier to understand.
+
+            </p>
+
+
+            <p>
+
+                And I don't think you will ever
+                understand how much that means
+                to someone who usually thinks
+                ten times before saying what
+                she actually feels.
+
+            </p>
+
+
+        </article>
+
+
+        <!-- =============================================
+             NOTE
+        ============================================= -->
+
+        <div class="note">
+
+            <div class="note-label">
+                THE DOOR
+            </div>
+
+            <p>
+
+                Some doors change where you are.
+
+                The rare ones change how safe
+                you feel being there.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =================================================
+         CLOSING
+    ================================================= -->
+
+    <div class="final-line">
+
+        You never had to tell me that
+        I was welcome.
+
+        <br>
+
+        <span>
+            You made me feel it.
+        </span>
+
+    </div>
+
+
+    <!-- =================================================
+         NAVIGATION
+    ================================================= -->
+
+    <nav class="nav">
+
+
+        <a href="index.html">
+            ← Constellation
+        </a>
+
+
+        <a href="#"
+           onclick="completeStar('star7'); return false;">
+
+            Next Star →
+
+        </a>
+
+
+    </nav>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     COMPLETION SYSTEM
+===================================================== -->
+
+<script>
+
+
+function completeStar(currentStar) {
+
+
+    /* ----------------------------------------------
+       GET COMPLETED STARS
+    ---------------------------------------------- */
+
+    let completedStars =
+        JSON.parse(
+            localStorage.getItem("completedStars")
+        ) || [];
+
+
+    /* ----------------------------------------------
+       SAVE CURRENT STAR
+    ---------------------------------------------- */
+
+    if (
+        !completedStars.includes(currentStar)
+    ) {
+
+        completedStars.push(currentStar);
+
+    }
+
+
+    localStorage.setItem(
+        "completedStars",
+        JSON.stringify(completedStars)
+    );
+
+
+    /* ----------------------------------------------
+       ALL 8 STARS COMPLETE
+    ---------------------------------------------- */
+
+    if (completedStars.length >= 8) {
+
+        window.location.href =
+            "page9.html";
+
+        return;
+
+    }
+
+
+    /* ----------------------------------------------
+       STAR ORDER
+    ---------------------------------------------- */
+
+    const stars = [
+
+        "star1",
+        "star2",
+        "star3",
+        "star4",
+        "star5",
+        "star6",
+        "star7",
+        "star8"
+
+    ];
+
+
+    /* ----------------------------------------------
+       CURRENT POSITION
+    ---------------------------------------------- */
+
+    let currentIndex =
+        stars.indexOf(currentStar);
+
+
+    /* ----------------------------------------------
+       FIND NEXT UNFINISHED STAR
+    ---------------------------------------------- */
+
+    for (
+        let i = 1;
+        i <= stars.length;
+        i++
+    ) {
+
+        let nextIndex =
+            (currentIndex + i) %
+            stars.length;
+
+
+        let nextStar =
+            stars[nextIndex];
+
+
+        if (
+            !completedStars.includes(nextStar)
+        ) {
+
+            window.location.href =
+                nextStar + ".html";
+
+            return;
+
+        }
+
+    }
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

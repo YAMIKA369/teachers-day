@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Second Wind — Begin Again</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+
+    background: #050505;
+
+    color: #e8e2d8;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =====================================================
+   ATMOSPHERE
+===================================================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            circle at 25% 20%,
+            rgba(255,255,255,.035),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 78% 80%,
+            rgba(177,151,103,.045),
+            transparent 30%
+        );
+
+}
+
+
+/* =====================================================
+   FLOATING DUST
+===================================================== */
+
+.dust {
+
+    position: fixed;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: #d9d1c5;
+
+    opacity: .20;
+
+    pointer-events: none;
+
+    animation:
+        breathe 8s infinite ease-in-out;
+
+}
+
+.d1 {
+    left: 7%;
+    top: 22%;
+}
+
+.d2 {
+    left: 17%;
+    top: 69%;
+    animation-delay: 2s;
+}
+
+.d3 {
+    left: 35%;
+    top: 13%;
+    animation-delay: 4s;
+}
+
+.d4 {
+    left: 59%;
+    top: 30%;
+    animation-delay: 1s;
+}
+
+.d5 {
+    left: 82%;
+    top: 18%;
+    animation-delay: 3s;
+}
+
+.d6 {
+    left: 91%;
+    top: 76%;
+    animation-delay: 5s;
+}
+
+.d7 {
+    left: 46%;
+    top: 88%;
+    animation-delay: 6s;
+}
+
+
+@keyframes breathe {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        opacity: .10;
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-13px)
+            scale(1.4);
+
+        opacity: .35;
+
+    }
+
+}
+
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    padding:
+        75px
+        8%
+        100px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.eyebrow {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .42em;
+
+    text-transform: uppercase;
+
+    color: #a89675;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease forwards;
+
+}
+
+
+.number {
+
+    margin-top: 16px;
+
+    font-size: 11px;
+
+    letter-spacing: .3em;
+
+    color: #68625a;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease .2s forwards;
+
+}
+
+
+.title {
+
+    margin-top: 27px;
+
+    text-align: center;
+
+    font-size:
+        clamp(40px, 7vw, 76px);
+
+    font-weight: normal;
+
+    line-height: .95;
+
+    letter-spacing: -.025em;
+
+    color: #eee9e0;
+
+    opacity: 0;
+
+    animation:
+        titleReveal 1.5s ease .35s forwards;
+
+}
+
+
+.subtitle {
+
+    margin-top: 21px;
+
+    text-align: center;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .3em;
+
+    text-transform: uppercase;
+
+    color: #8d806a;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease .8s forwards;
+
+}
+
+
+/* =====================================================
+   SECOND WIND SYMBOL
+===================================================== */
+
+.wind {
+
+    position: relative;
+
+    margin-top: 45px;
+
+    width: 72px;
+
+    height: 42px;
+
+    opacity: 0;
+
+    animation:
+        windAppear 1.5s ease 1s forwards;
+
+}
+
+
+/* three flowing lines */
+
+.wind span {
+
+    position: absolute;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #a99672,
+            transparent
+        );
+
+    transform-origin: left center;
+
+}
+
+
+.wind span:nth-child(1) {
+
+    width: 70px;
+
+    top: 8px;
+    left: 0;
+
+    animation:
+        flow 3s ease-in-out infinite;
+
+}
+
+
+.wind span:nth-child(2) {
+
+    width: 55px;
+
+    top: 20px;
+    left: 12px;
+
+    opacity: .65;
+
+    animation:
+        flow 3s ease-in-out .5s infinite;
+
+}
+
+
+.wind span:nth-child(3) {
+
+    width: 38px;
+
+    top: 32px;
+    left: 27px;
+
+    opacity: .4;
+
+    animation:
+        flow 3s ease-in-out 1s infinite;
+
+}
+
+
+@keyframes windAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(-20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(0);
+
+    }
+
+}
+
+
+@keyframes flow {
+
+    0%,
+    100% {
+
+        transform:
+            translateX(0)
+            scaleX(.85);
+
+    }
+
+    50% {
+
+        transform:
+            translateX(8px)
+            scaleX(1);
+
+    }
+
+}
+
+
+/* =====================================================
+   STORY
+===================================================== */
+
+.story-wrap {
+
+    width: min(780px, 100%);
+
+    margin-top: 55px;
+
+    opacity: 0;
+
+    animation:
+        storyReveal 1.4s ease 1.2s forwards;
+
+}
+
+
+.story {
+
+    position: relative;
+
+    padding-left: 42px;
+
+    border-left:
+        1px solid
+        rgba(168,150,117,.35);
+
+}
+
+
+.story::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -4px;
+
+    top: 13px;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #b5a37e;
+
+    box-shadow:
+        0 0 10px
+        rgba(181,163,126,.65);
+
+}
+
+
+.story p {
+
+    font-size:
+        clamp(15px, 2vw, 17px);
+
+    line-height: 2.05;
+
+    color: #bdb6ab;
+
+    margin-bottom: 27px;
+
+}
+
+
+.story p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.highlight {
+
+    color: #e8dfd1;
+
+}
+
+
+.emphasis {
+
+    color: #c4ad82;
+
+    font-style: italic;
+
+}
+
+
+/* =====================================================
+   MEMORY CARD
+===================================================== */
+
+.memory {
+
+    margin-top: 55px;
+
+    padding:
+        30px 35px;
+
+    border:
+        1px solid
+        rgba(168,150,117,.22);
+
+    background:
+        rgba(255,255,255,.018);
+
+    text-align: center;
+
+}
+
+
+.memory-label {
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 8px;
+
+    letter-spacing: .35em;
+
+    color: #776c5c;
+
+    margin-bottom: 17px;
+
+}
+
+
+.memory p {
+
+    margin: 0;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    font-style: italic;
+
+    color: #ddd4c7;
+
+}
+
+
+/* =====================================================
+   CLOSING
+===================================================== */
+
+.final-line {
+
+    max-width: 650px;
+
+    margin-top: 50px;
+
+    text-align: center;
+
+    font-size:
+        clamp(19px, 3vw, 27px);
+
+    line-height: 1.7;
+
+    font-style: italic;
+
+    color: #ded6ca;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.4s ease 2.2s forwards;
+
+}
+
+
+.final-line span {
+
+    color: #bba47a;
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.nav {
+
+    width: min(780px, 100%);
+
+    margin-top: 65px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 1.2s ease 2.5s forwards;
+
+}
+
+
+.nav a {
+
+    text-decoration: none;
+
+    color: #777066;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .22em;
+
+    text-transform: uppercase;
+
+    padding: 12px 8px;
+
+    transition:
+        color .3s ease,
+        letter-spacing .3s ease;
+
+}
+
+
+.nav a:hover {
+
+    color: #ded6ca;
+
+    letter-spacing: .28em;
+
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(18px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes titleReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes storyReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .page {
+
+        padding:
+            60px
+            6%
+            80px;
+
+    }
+
+    .story {
+
+        padding-left: 25px;
+
+    }
+
+    .memory {
+
+        padding:
+            25px 20px;
+
+    }
+
+    .memory p {
+
+        font-size: 16px;
+
+    }
+
+    .nav a {
+
+        font-size: 8px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     ATMOSPHERE
+===================================================== -->
+
+<div class="dust d1"></div>
+<div class="dust d2"></div>
+<div class="dust d3"></div>
+<div class="dust d4"></div>
+<div class="dust d5"></div>
+<div class="dust d6"></div>
+<div class="dust d7"></div>
+
+
+<main class="page">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================= -->
+
+    <div class="eyebrow">
+        The Constellation · IV
+    </div>
+
+
+    <div class="number">
+        04 / 08
+    </div>
+
+
+    <h1 class="title">
+        The Second Wind
+    </h1>
+
+
+    <div class="subtitle">
+        Begin Again
+    </div>
+
+
+    <!-- =================================================
+         WIND SYMBOL
+    ================================================= -->
+
+    <div class="wind">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+
+    <!-- =================================================
+         STORY
+    ================================================= -->
+
+    <div class="story-wrap">
+
+        <article class="story">
+
+
+            <p>
+
+                There is a particular kind of
+                disappointment that hurts more
+                when you have worked incredibly
+                hard for something.
+
+            </p>
+
+
+            <p>
+
+                I know because I felt it after
+                my Mathematics board examination.
+
+            </p>
+
+
+            <p>
+
+                I had prepared for that paper
+                for weeks.
+
+                I had solved sample papers.
+
+                I had practised again and again.
+
+                I had expected so much from myself.
+
+            </p>
+
+
+            <p>
+
+                And when I came home, it didn't
+                feel like enough.
+
+            </p>
+
+
+            <p>
+
+                I remember messaging you that
+                I didn't even feel like studying
+                for English anymore.
+
+            </p>
+
+
+            <p>
+
+                In my head, all the effort I had put
+                into Mathematics suddenly felt wasted.
+
+            </p>
+
+
+            <p>
+
+                But you wouldn't let me stay there.
+
+            </p>
+
+
+            <p>
+
+                You told me that you didn't want
+                to hear that from me.
+
+                That I still had another exam.
+
+                That I had to work hard.
+
+                That I could do it.
+
+            </p>
+
+
+            <p>
+
+                And most importantly—
+
+                <span class="highlight">
+                    you believed in me when I
+                    temporarily couldn't.
+                </span>
+
+            </p>
+
+
+            <p>
+
+                So I began again.
+
+            </p>
+
+
+            <p>
+
+                Not because the disappointment
+                suddenly disappeared.
+
+                It didn't.
+
+            </p>
+
+
+            <p>
+
+                I simply stopped letting one
+                difficult moment decide what
+                happened next.
+
+            </p>
+
+
+            <p>
+
+                And then came my English examination.
+
+            </p>
+
+
+            <p>
+
+                When I came home afterwards,
+                I remember telling you that I was
+                sure I would score full marks.
+
+            </p>
+
+
+            <p>
+
+                And you replied with that quiet
+                certainty you always seemed to have
+                about me.
+
+            </p>
+
+
+            <p>
+
+                <span class="emphasis">
+                    “I knew you would do it.”
+                </span>
+
+            </p>
+
+
+            <p>
+
+                I didn't score full marks.
+
+                I scored 79 out of 80.
+
+            </p>
+
+
+            <p>
+
+                But somehow, that moment became
+                much bigger than a number.
+
+            </p>
+
+
+        </article>
+
+
+        <!-- =============================================
+             MEMORY
+        ============================================= -->
+
+        <div class="memory">
+
+            <div class="memory-label">
+                THE MOMENT AFTER THE STORM
+            </div>
+
+            <p>
+
+                Sometimes beginning again
+                is its own kind of victory.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =================================================
+         CLOSING
+    ================================================= -->
+
+    <div class="final-line">
+
+        When I lost the strength to continue,
+
+        <br>
+
+        <span>
+            you reminded me that I hadn't
+            reached the end of my story.
+        </span>
+
+    </div>
+
+
+    <!-- =================================================
+         NAVIGATION
+    ================================================= -->
+
+    <nav class="nav">
+
+
+        <a href="index.html">
+            ← Constellation
+        </a>
+
+
+        <a href="#"
+           onclick="completeStar('star4'); return false;">
+
+            Next Star →
+
+        </a>
+
+
+    </nav>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     COMPLETION SYSTEM
+===================================================== -->
+
+<script>
+
+
+function completeStar(currentStar) {
+
+
+    /* ----------------------------------------------
+       GET COMPLETED STARS
+    ---------------------------------------------- */
+
+    let completedStars =
+        JSON.parse(
+            localStorage.getItem("completedStars")
+        ) || [];
+
+
+    /* ----------------------------------------------
+       SAVE THIS STAR
+    ---------------------------------------------- */
+
+    if (
+        !completedStars.includes(currentStar)
+    ) {
+
+        completedStars.push(currentStar);
+
+    }
+
+
+    localStorage.setItem(
+        "completedStars",
+        JSON.stringify(completedStars)
+    );
+
+
+    /* ----------------------------------------------
+       ALL 8 COMPLETE?
+    ---------------------------------------------- */
+
+    if (completedStars.length >= 8) {
+
+        window.location.href =
+            "page9.html";
+
+        return;
+
+    }
+
+
+    /* ----------------------------------------------
+       STAR ORDER
+    ---------------------------------------------- */
+
+    const stars = [
+
+        "star1",
+        "star2",
+        "star3",
+        "star4",
+        "star5",
+        "star6",
+        "star7",
+        "star8"
+
+    ];
+
+
+    /* ----------------------------------------------
+       CURRENT POSITION
+    ---------------------------------------------- */
+
+    let currentIndex =
+        stars.indexOf(currentStar);
+
+
+    /* ----------------------------------------------
+       FIND NEXT UNFINISHED STAR
+    ---------------------------------------------- */
+
+    for (
+        let i = 1;
+        i <= stars.length;
+        i++
+    ) {
+
+        let nextIndex =
+            (currentIndex + i) %
+            stars.length;
+
+
+        let nextStar =
+            stars[nextIndex];
+
+
+        if (
+            !completedStars.includes(nextStar)
+        ) {
+
+            window.location.href =
+                nextStar + ".html";
+
+            return;
+
+        }
+
+    }
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
